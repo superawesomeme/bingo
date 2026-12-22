@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bingo Caller</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/confetti.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/callouts.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Gameplay Screen -->
+    <main id="gameplay-screen" class="gameplay-screen" aria-label="Bingo Gameplay">
+      <div id="flyer-bg-starburst" class="flyer-bg-starburst" aria-hidden="true"></div>
+      <header class="top-bar">
+        <div class="pill-group pill-group--left">
+          <span id="pill-game-num" class="pill pill--dark">GAME 1</span>
+          <div id="pill-type-wrap" class="pill-type-wrap">
+            <div class="flyer-starburst" aria-hidden="true">
+              <svg class="flyer-star" style="--tx:-3.8vw;--ty:-3.2dvh;--rot:-25deg;--dur:2.6s;--delay:-0.2s;" viewBox="0 0 24 24"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1L12 1.8z"/></svg>
+              <svg class="flyer-star" style="--tx:-2.1vw;--ty:-4.8dvh;--rot:18deg;--dur:2.9s;--delay:-1.1s;" viewBox="0 0 24 24"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1L12 1.8z"/></svg>
+              <svg class="flyer-star" style="--tx:1.6vw;--ty:-5.0dvh;--rot:-14deg;--dur:2.4s;--delay:-1.8s;" viewBox="0 0 24 24"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1L12 1.8z"/></svg>
+              <svg class="flyer-star" style="--tx:3.9vw;--ty:-3.0dvh;--rot:30deg;--dur:3.1s;--delay:-0.6s;" viewBox="0 0 24 24"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1L12 1.8z"/></svg>
+              <svg class="flyer-star" style="--tx:4.2vw;--ty:2.8dvh;--rot:-22deg;--dur:2.7s;--delay:-1.5s;" viewBox="0 0 24 24"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1L12 1.8z"/></svg>
+              <svg class="flyer-star" style="--tx:2.0vw;--ty:4.8dvh;--rot:20deg;--dur:2.8s;--delay:-0.9s;" viewBox="0 0 24 24"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1L12 1.8z"/></svg>
+              <svg class="flyer-star" style="--tx:-1.8vw;--ty:4.6dvh;--rot:-28deg;--dur:2.5s;--delay:-2.1s;" viewBox="0 0 24 24"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1L12 1.8z"/></svg>
+              <svg class="flyer-star" style="--tx:-4.1vw;--ty:2.6dvh;--rot:16deg;--dur:3.0s;--delay:-1.3s;" viewBox="0 0 24 24"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1L12 1.8z"/></svg>
+            </div>
+            <span id="pill-game-type" class="pill pill--dark pill--type">MAIN BOOK</span>
+          </div>
+          <span id="pill-game-colour" class="pill pill--theme">YELLOW</span>
+        </div>
+        <div class="pill-group pill-group--right">
+          <span id="pill-objective" class="pill pill--light">PLAYING FOR <span class="pill-accent">1 LINE</span></span>
+          <span id="pill-prize" class="pill pill--light">PRIZE: <span class="pill-accent">£20</span></span>
+        </div>
+      </header>
+
+      <section class="gameplay-grid">
+        <!-- Left Column: Balls & Controls -->
+        <aside class="caller-column">
+          <div class="main-ball-wrap">
+            <div id="main-ball" class="bingo-ball bingo-ball--main is-empty" aria-live="polite" aria-label="Current drawn number">
+              <div class="bingo-ball__ring-outer">
+                <div class="bingo-ball__ring-inner">
+                  <span id="main-ball-num" class="bingo-ball__num"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-rack" aria-label="Previous 3 numbers">
+            <div class="rack-slot">
+              <div id="rack-ball-0" class="bingo-ball bingo-ball--rack is-empty">
+                <div class="bingo-ball__ring-outer">
+                  <div class="bingo-ball__ring-inner">
+                    <span class="bingo-ball__num"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="rack-slot">
+              <div id="rack-ball-1" class="bingo-ball bingo-ball--rack is-empty">
+                <div class="bingo-ball__ring-outer">
+                  <div class="bingo-ball__ring-inner">
+                    <span class="bingo-ball__num"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="rack-slot">
+              <div id="rack-ball-2" class="bingo-ball bingo-ball--rack is-empty">
+                <div class="bingo-ball__ring-outer">
+                  <div class="bingo-ball__ring-inner">
+                    <span class="bingo-ball__num"></span>
+                  </div>
+                </div>
+              </div>
+              <div id="rack-eject-anchor" class="rack-eject-anchor" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="controls-stage">
+            <button id="btn-draw" type="button" class="btn btn--draw">DRAW</button>
+            <div class="controls-split">
+              <button id="btn-claim" type="button" class="btn btn--claim">CLAIM</button>
+              <button id="btn-open-settings" type="button" class="btn btn--settings">SETTINGS</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: 9x11 UK 90-Ball Grid -->
+        <section class="board-column" aria-label="90-Ball Bingo Board">
+          <div class="board-card">
+            <div id="bingo-board" class="bingo-board" role="grid" aria-label="Numbers 1 to 90"></div>
+            <div id="callout-overlay" class="callout-overlay" aria-hidden="true"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- End of Schedule Overlay -->
+    <div id="end-overlay" class="end-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="end-overlay-title">
+      <div class="end-card">
+        <h2 id="end-overlay-title" class="end-card__title">Thanks for playing!</h2>
+        <p class="end-card__subtitle">All scheduled games have been completed.</p>
+        <div class="end-card__actions">
+          <button id="btn-end-undo" type="button" class="btn btn--neutral">Undo Last Claim</button>
+          <button id="btn-end-settings" type="button" class="btn btn--settings-subtle">Open Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <section id="settings-screen" class="settings-screen" aria-label="Settings and Game Schedule">
+      <div class="settings-container">
+        <header class="settings-header">
+          <div class="settings-brand">
+            <span class="settings-badge" aria-hidden="true">B</span>
+            <div>
+              <h1 class="settings-title">BINGO CALLER</h1>
+              <p class="settings-subtitle">GAME SCHEDULE &amp; HOST CONTROLS</p>
+            </div>
+          </div>
+
+          <div class="settings-top-actions">
+            <button id="btn-primary-play" type="button" class="btn btn--draw settings-btn--primary">Start Game 1</button>
+            <button id="btn-undo" type="button" class="btn btn--neutral">Undo Last Action</button>
+            <div class="toggle-group">
+              <label class="toggle-pill">
+                <input id="toggle-animations" type="checkbox" checked>
+                <span class="toggle-pill__box"></span>
+                <span class="toggle-pill__label">Animations</span>
+              </label>
+              <label class="toggle-pill">
+                <input id="toggle-audio" type="checkbox" checked>
+                <span class="toggle-pill__box"></span>
+                <span class="toggle-pill__label">Audio</span>
+              </label>
+            </div>
+          </div>
+        </header>
+
+        <div id="settings-feedback" class="settings-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="schedule-card">
+          <div class="schedule-table-wrap">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th class="col-num">Game #</th>
+                  <th class="col-type">Type</th>
+                  <th class="col-colour">Colour</th>
+                  <th class="col-obj">1 line (£)</th>
+                  <th class="col-obj">2 lines (£)</th>
+                  <th class="col-obj">Full house (£)</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="settings-footer">
+          <div class="settings-footer__left">
+            <button id="btn-add-game" type="button" class="btn btn--draw settings-btn--sm">+ Add</button>
+            <span class="shortcut-hint">Shortcuts during play: <kbd>Space</kbd> Draw &middot; <kbd>U</kbd> / <kbd>&larr;</kbd> Undo &middot; <kbd>Esc</kbd> Resume</span>
+          </div>
+          <div class="settings-footer__right">
+            <input id="input-import-json" type="file" accept=".json,application/json" hidden>
+            <button id="btn-import-json" type="button" class="btn btn--neutral settings-btn--sm">Import Game</button>
+            <button id="btn-export-json" type="button" class="btn btn--neutral settings-btn--sm">Export Game</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Full-screen B&W Confetti Canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  </div>
+</body>
+</html>
