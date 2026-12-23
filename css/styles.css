@@ -7,6 +7,7 @@
   --theme-ink: #0B0B0B;
   --theme-marked-num: #FFD200;
   --theme-pill-accent: #B45309;
+  --font-pill: 'Barlow Condensed', 'Arial Narrow', 'Inter', system-ui, sans-serif;
   --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
   --font-ui: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --border-thick: 3.5px solid var(--ink);
@@ -50,8 +51,8 @@ body {
   height: 100dvh;
   overflow: hidden;
   background: var(--theme);
-  padding: 3.45dvh 1.95vw;
-  gap: 2.4dvh;
+  padding: 2.4dvh 1.95vw;
+  gap: 1.8dvh;
   transition: background-color 220ms ease;
 }
 
@@ -101,11 +102,11 @@ body {
 .top-bar {
   position: relative;
   z-index: 2;
-  height: 7.5dvh;
+  height: 9.2dvh;
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  gap: 1vw;
+  gap: 0.75vw;
   flex-shrink: 0;
   flex-wrap: nowrap;
 }
@@ -113,7 +114,7 @@ body {
 .pill-group {
   display: flex;
   align-items: stretch;
-  gap: 0.85vw;
+  gap: 0.55vw;
   flex-wrap: nowrap;
 }
 
@@ -122,12 +123,12 @@ body {
   align-items: center;
   justify-content: center;
   height: 100%;
-  padding: 0 1.45vw;
+  padding: 0 0.9vw;
   border-radius: 1.25dvh;
-  font-family: var(--font-display);
+  font-family: var(--font-pill);
   font-weight: 800;
-  font-size: min(3.2dvh, 1.8vw);
-  letter-spacing: 0.01em;
+  font-size: min(5.9dvh, 3.25vw);
+  letter-spacing: 0.015em;
   line-height: 1;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
@@ -155,12 +156,12 @@ body {
   background: #FFFFFF;
   color: var(--ink);
   border: max(2.5px, 0.45dvh) solid var(--ink);
-  gap: 0.42em;
+  gap: 0.28em;
 }
 
 .pill-star {
-  width: 0.85em;
-  height: 0.85em;
+  width: 0.72em;
+  height: 0.72em;
   flex-shrink: 0;
   fill: #0B0B0B;
 }
@@ -531,6 +532,17 @@ body {
 
 .btn--neutral:hover:not(:disabled) {
   background: #F4F4F5;
+}
+
+.btn--danger-soft {
+  background: #FEE2E2;
+  color: var(--ink);
+  font-size: 1.05rem;
+  padding: 10px 16px;
+}
+
+.btn--danger-soft:hover:not(:disabled) {
+  background: #FECACA;
 }
 
 .btn--settings-subtle {
@@ -1235,6 +1247,14 @@ html[data-animations="off"] .gameplay-screen.is-flyer .flyer-bg-star {
   transition: transform 80ms ease, background-color 120ms ease;
 }
 
+.icon-btn__img {
+  width: 18px;
+  height: 18px;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
 .icon-btn:hover:not(:disabled) {
   background: #F4F4F5;
   transform: translateY(-1px);
@@ -1307,6 +1327,25 @@ kbd {
   font-weight: 700;
 }
 
+.settings-credit {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #71717A;
+  padding-top: 2px;
+}
+
+.settings-credit a {
+  color: #52525B;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 120ms ease;
+}
+
+.settings-credit a:hover {
+  color: var(--ink);
+}
+
 /* ==========================================================================
    RESPONSIVE SCALING FOR NARROW / SMALL SCREENS
    ========================================================================== */
@@ -1334,9 +1373,9 @@ kbd {
 
   .pill {
     height: auto;
-    padding: 8px 14px;
+    padding: 6px 12px;
     border-radius: 9px;
-    font-size: 1rem;
+    font-size: 1.65rem;
   }
 
   .gameplay-grid {

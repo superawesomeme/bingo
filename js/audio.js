@@ -15,6 +15,7 @@ window.BingoApp = window.BingoApp || {};
     30: 'audio/30.ogg',
     44: 'audio/44.ogg',
     50: 'audio/50.ogg',
+    53: 'audio/53.ogg',
     55: 'audio/55.ogg',
     57: 'audio/57.ogg',
     59: 'audio/59.ogg',
@@ -385,6 +386,11 @@ window.BingoApp = window.BingoApp || {};
     playUndo() {
       if (!this.enabled) return;
       this._tone(480, 300, 0.12, 'sine', 0.14, 0);
+    }
+
+    playCalloutExit() {
+      if (!this.enabled) return;
+      this._playOgg('audio/whoosh.ogg', false);
     }
 
     playUiClick() {

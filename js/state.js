@@ -311,6 +311,22 @@ window.BingoApp = window.BingoApp || {};
       this.saveToStorage();
       return { ok: true };
     }
+
+    restoreDefaults() {
+      this.state.settings = {
+        animations: true,
+        audio: true
+      };
+      this.state.games = Config.createDefaultGames();
+      this.state.hasStarted = false;
+      this.state.awaitingNextGame = false;
+      this.state.finished = false;
+      this.state.activeGameIndex = 0;
+      this.state.activeObjectiveKey = getFirstEnabledObjective(this.state.games[0]);
+      this.state.drawnNumbers = [];
+      this.state.undoStack = [];
+      this.saveToStorage();
+    }
   }
 
   app.BingoStore = BingoStore;

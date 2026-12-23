@@ -7,9 +7,9 @@ window.BingoApp = window.BingoApp || {};
 
   const SVG_ICONS = {
     star: '<svg class="pill-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.56l-6.18 3.25L7 13.93 2 9.06l6.91-1L12 1.8z"/></svg>',
-    drag: '<svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="7" cy="5" r="1.7"/><circle cx="13" cy="5" r="1.7"/><circle cx="7" cy="10" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="7" cy="15" r="1.7"/><circle cx="13" cy="15" r="1.7"/></svg>',
-    resetPlay: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12A7.5 7.5 0 1 1 6.7 17.3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M3.5 8.5L4.5 12.5L8.3 11.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="10.2,8.5 16.2,12 10.2,15.5" fill="currentColor"/></svg>',
-    trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>'
+    drag: '<img class="icon-btn__img" src="img/move.svg" alt="" aria-hidden="true" draggable="false">',
+    resetPlay: '<img class="icon-btn__img" src="img/replay.svg" alt="" aria-hidden="true" draggable="false">',
+    trash: '<img class="icon-btn__img" src="img/trash.svg" alt="" aria-hidden="true" draggable="false">'
   };
 
   class BingoUI {
@@ -17,7 +17,10 @@ window.BingoApp = window.BingoApp || {};
       this.store = store;
       this.audio = audio;
       this.confetti = confetti;
-      this.callouts = new app.CalloutController(document.getElementById('callout-overlay'));
+      this.callouts = new app.CalloutController(
+        document.getElementById('callout-overlay'),
+        () => this.audio.playCalloutExit()
+      );
 
       this.lastDrawTime = 0;
       this.pendingAdvanceTimer = null;
@@ -73,6 +76,7 @@ window.BingoApp = window.BingoApp || {};
         btnAddGame: document.getElementById('btn-add-game'),
         btnImportJson: document.getElementById('btn-import-json'),
         btnExportJson: document.getElementById('btn-export-json'),
+        btnRestoreDefaults: document.getElementById('btn-restore-defaults'),
         inputImportJson: document.getElementById('input-import-json')
       };
     }
@@ -192,6 +196,7 @@ window.BingoApp = window.BingoApp || {};
         this.el.inputImportJson.click();
       });
       this.el.inputImportJson.addEventListener('change', (e) => this.handleImportJson(e));
+      this.el.btnRestoreDefaults.addEventListener('click', () => this.handleRestoreDefaults());
 
       document.addEventListener('keydown', (e) => this._handleKeyDown(e));
     }
@@ -494,6 +499,23 @@ window.BingoApp = window.BingoApp || {};
         this._showFeedback('Failed to read the selected file.', 'error');
       };
       reader.readAsText(file);
+    }
+
+    handleRestoreDefaults() {
+      const confirmed = window.confirm(
+        'Restore default game schedule and settings? Any custom schedule changes and current game progress will be reset.'
+      );
+      if (!confirmed) return;
+
+      this._cancelPendingTransition();
+      this._cancelPendingCallout();
+      this.callouts.clear();
+      this.audio.stopCallout();
+      this.confetti.stop();
+      this.store.restoreDefaults();
+      this._syncEnvironmentFlags();
+      this.renderAll();
+      this._showFeedback('Default schedule and settings restored.', 'success');
     }
 
     _showFeedback(message, kind) {
