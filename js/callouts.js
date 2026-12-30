@@ -305,6 +305,33 @@ window.BingoApp = window.BingoApp || {};
     <path d="M -420 236 Q -397.5 220 -375 236 T -330 236 Q -307.5 220 -285 236 T -240 236 Q -217.5 220 -195 236 T -150 236 Q -127.5 220 -105 236 T -60 236 Q -37.5 220 -15 236 T 30 236 Q 52.5 220 75 236 T 120 236 Q 142.5 220 165 236 T 210 236 Q 232.5 220 255 236 T 300 236 Q 322.5 220 345 236 T 390 236 Q 412.5 220 435 236 T 480 236 Q 502.5 220 525 236 T 570 236 Q 592.5 220 615 236 T 660 236 Q 682.5 220 705 236 T 750 236 Q 772.5 220 795 236 T 840 236 Q 862.5 220 885 236 T 930 236 Q 952.5 220 975 236 T 1020 236 Q 1042.5 220 1065 236 T 1110 236 Q 1132.5 220 1155 236 T 1200 236 Q 1222.5 220 1245 236 T 1290 236 Q 1312.5 220 1335 236 T 1380 236 L 1380 340 L -420 340 Z" class="c2-wave-fast" fill="#080808" stroke="#FFFFFF" stroke-width="4.5"/>`
     ),
 
+    3: buildSvg(`
+      @keyframes c3-koala{0%{transform:translateY(-4px) rotate(-2deg)} 100%{transform:translateY(5px) rotate(2deg)}}
+      .c3-koala{animation:c3-koala 0.65s ease-in-out infinite alternate}
+      @keyframes c3-leaf{0%{transform:rotate(-6deg)} 100%{transform:rotate(7deg)}}
+      .c3-leaf{animation:c3-leaf 0.9s ease-in-out infinite alternate}
+    `, '', `
+    <path d="M398,104 Q352,82 326,48" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+    <path d="M398,104 Q352,82 326,48" fill="none" stroke="#080808" stroke-width="6" stroke-linecap="round"/>
+    <path d="M426,56 Q462,36 496,24" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+    <path d="M426,56 Q462,36 496,24" fill="none" stroke="#080808" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M326,48 C306,40 294,54 304,68 C316,74 330,62 326,48 Z M354,74 C334,76 328,94 342,102 C356,102 362,86 354,74 Z" class="c3-leaf" fill="#FFFFFF" stroke="#080808" stroke-width="4.5" stroke-linejoin="round" style="transform-box:view-box;transform-origin:342px 74px"/>
+    <path d="M496,24 C504,6 522,8 524,22 C518,34 504,34 496,24 Z M464,42 C458,24 474,14 486,24 C484,38 472,46 464,42 Z" class="c3-leaf" fill="#FFFFFF" stroke="#080808" stroke-width="4.5" stroke-linejoin="round" style="transform-box:view-box;transform-origin:486px 32px"/>
+    <rect x="396" y="-20" width="34" height="340" rx="6" fill="#080808" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M407,18 L407,68 M419,112 L419,176 M407,212 L407,274" fill="none" stroke="#FFD200" stroke-width="4" stroke-linecap="round"/>
+    <g class="c3-koala" style="transform-box:view-box;transform-origin:430px 150px">
+      <path d="M448,144 C434,130 434,86 456,64 C478,42 526,44 544,74 C562,102 544,136 512,144 C548,154 568,194 550,228 C532,258 476,262 448,238 L402,232 C394,230 394,214 404,214 L444,214 C448,188 446,164 448,144 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
+      <path d="M448,144 C434,130 434,86 456,64 C478,42 526,44 544,74 C562,102 544,136 512,144 C548,154 568,194 550,228 C532,258 476,262 448,238 L402,232 C394,230 394,214 404,214 L444,214 C448,188 446,164 448,144 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="538" cy="76" r="24" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
+      <circle cx="538" cy="76" r="11" fill="#FFFFFF"/>
+      <path d="M452,126 L402,122 C392,122 392,138 402,140 L450,144 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="454" cy="96" rx="9" ry="14" fill="#FFFFFF"/><ellipse cx="454" cy="96" rx="6" ry="10" fill="#080808"/>
+      <circle cx="474" cy="80" r="8" fill="#FFFFFF"/><circle cx="472" cy="80" r="3.8" fill="#080808"/>
+      <path d="M468,162 C486,168 494,196 476,214" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="406" cy="130" r="4" fill="#FFD200"/><circle cx="406" cy="223" r="4" fill="#FFD200"/>
+    </g>`
+    ),
+
     4: buildSvg(`
       @keyframes c4-fist{0%,28%{transform:translate(-40px,-18px) rotate(-18deg) scale(0.94)} 48%,70%{transform:translate(16px,3px) rotate(4deg) scale(1.07,0.95)} 86%,100%{transform:translate(-10px,-4px) rotate(-6deg) scale(1)}}
       .c4-fist{animation:c4-fist 0.68s cubic-bezier(0.22,1,0.36,1) infinite}
@@ -856,6 +883,46 @@ window.BingoApp = window.BingoApp || {};
     comicCloud({ cx: 745, cy: 236, scale: 0.48, cls: 'c30-puff', style: 'animation-delay:0.68s;transform-box:view-box;transform-origin:745px 236px' })
     ),
 
+    33: buildSvg(`
+      @keyframes c33-koala-a{0%{transform:translateY(-4px) rotate(-2deg)} 100%{transform:translateY(5px) rotate(2deg)}}
+      .c33-koala-a{animation:c33-koala-a 0.65s ease-in-out infinite alternate}
+      @keyframes c33-koala-b{0%{transform:translateY(-4px) rotate(-2deg)} 100%{transform:translateY(5px) rotate(2deg)}}
+      .c33-koala-b{animation:c33-koala-b 0.65s ease-in-out -0.32s infinite alternate}
+      @keyframes c33-leaf{0%{transform:rotate(-6deg)} 100%{transform:rotate(7deg)}}
+      .c33-leaf{animation:c33-leaf 0.9s ease-in-out infinite alternate}
+    `, '', `
+    <path d="M252,104 Q212,84 188,52" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+    <path d="M252,104 Q212,84 188,52" fill="none" stroke="#080808" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M188,52 C170,44 158,58 168,72 C180,78 192,66 188,52 Z M214,76 C196,78 190,94 202,102 C216,102 222,86 214,76 Z" class="c33-leaf" fill="#FFFFFF" stroke="#080808" stroke-width="4" stroke-linejoin="round" style="transform-box:view-box;transform-origin:202px 76px"/>
+    <rect x="250" y="-20" width="30" height="340" rx="5" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
+    <path d="M260,22 L260,72 M270,118 L270,178 M260,214 L260,270" fill="none" stroke="#FFD200" stroke-width="3.5" stroke-linecap="round"/>
+    <g class="c33-koala-a" style="transform-box:view-box;transform-origin:280px 150px">
+      <path d="M296,144 C282,130 282,88 304,66 C326,44 372,46 388,76 C406,102 388,136 358,144 C392,154 410,192 394,226 C376,256 322,258 296,236 L254,230 C246,228 246,214 256,214 L292,214 C296,188 294,164 296,144 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+      <path d="M296,144 C282,130 282,88 304,66 C326,44 372,46 388,76 C406,102 388,136 358,144 C392,154 410,192 394,226 C376,256 322,258 296,236 L254,230 C246,228 246,214 256,214 L292,214 C296,188 294,164 296,144 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="382" cy="78" r="22" fill="#080808" stroke="#FFFFFF" stroke-width="5"/><circle cx="382" cy="78" r="10" fill="#FFFFFF"/>
+      <path d="M300,126 L254,122 C244,122 244,138 254,140 L298,144 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="302" cy="96" rx="8.5" ry="13" fill="#FFFFFF"/><ellipse cx="302" cy="96" rx="5.5" ry="9.5" fill="#080808"/>
+      <circle cx="322" cy="82" r="7.5" fill="#FFFFFF"/><circle cx="320" cy="82" r="3.5" fill="#080808"/>
+      <path d="M316,162 C332,168 340,194 322,212" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="258" cy="130" r="3.5" fill="#FFD200"/><circle cx="258" cy="222" r="3.5" fill="#FFD200"/>
+    </g>
+    <path d="M576,58 Q614,38 648,26" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+    <path d="M576,58 Q614,38 648,26" fill="none" stroke="#080808" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M648,26 C656,8 674,10 676,24 C670,36 656,36 648,26 Z M616,44 C610,26 626,16 638,26 C636,40 624,48 616,44 Z" class="c33-leaf" fill="#FFFFFF" stroke="#080808" stroke-width="4" stroke-linejoin="round" style="transform-box:view-box;transform-origin:638px 32px"/>
+    <rect x="548" y="-20" width="30" height="340" rx="5" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
+    <path d="M558,22 L558,72 M568,118 L568,178 M558,214 L558,270" fill="none" stroke="#FFD200" stroke-width="3.5" stroke-linecap="round"/>
+    <g class="c33-koala-b" style="transform-box:view-box;transform-origin:580px 150px">
+      <path d="M596,144 C582,130 582,88 604,66 C626,44 672,46 688,76 C706,102 688,136 658,144 C692,154 710,192 694,226 C676,256 622,258 596,236 L554,230 C546,228 546,214 556,214 L592,214 C596,188 594,164 596,144 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+      <path d="M596,144 C582,130 582,88 604,66 C626,44 672,46 688,76 C706,102 688,136 658,144 C692,154 710,192 694,226 C676,256 622,258 596,236 L554,230 C546,228 546,214 556,214 L592,214 C596,188 594,164 596,144 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="682" cy="78" r="22" fill="#080808" stroke="#FFFFFF" stroke-width="5"/><circle cx="682" cy="78" r="10" fill="#FFFFFF"/>
+      <path d="M600,126 L554,122 C544,122 544,138 554,140 L598,144 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="602" cy="96" rx="8.5" ry="13" fill="#FFFFFF"/><ellipse cx="602" cy="96" rx="5.5" ry="9.5" fill="#080808"/>
+      <circle cx="622" cy="82" r="7.5" fill="#FFFFFF"/><circle cx="620" cy="82" r="3.5" fill="#080808"/>
+      <path d="M616,162 C632,168 640,194 622,212" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="558" cy="130" r="3.5" fill="#FFD200"/><circle cx="558" cy="222" r="3.5" fill="#FFD200"/>
+    </g>`
+    ),
+
     44: buildSvg(`
       @keyframes c44-flap-a{0%{transform:rotate(-14deg) skewX(8deg)} 100%{transform:rotate(16deg) skewX(-10deg)}}
       .c44-flap-a{animation:c44-flap-a 0.38s ease-in-out infinite alternate}
@@ -951,43 +1018,45 @@ window.BingoApp = window.BingoApp || {};
     ),
 
     55: buildSvg(`
-      @keyframes c55-focus{0%{transform:scale(1) rotate(0deg)} 100%{transform:scale(1.04) rotate(1.6deg)}}
-      .c55-focus{animation:c55-focus 0.2s steps(2,end) infinite}
-      @keyframes c55-sway-a{0%{transform:rotate(-7deg) translateY(3px)} 100%{transform:rotate(8deg) translateY(-4px)}}
-      .c55-sway-a{animation:c55-sway-a 0.52s ease-in-out infinite alternate}
-      @keyframes c55-sway-b{0%{transform:rotate(-8deg) translateY(-4px)} 100%{transform:rotate(7deg) translateY(3px)}}
-      .c55-sway-b{animation:c55-sway-b 0.52s ease-in-out infinite alternate-reverse}
-      @keyframes c55-tongue{0%{opacity:0.2;transform:scaleX(0.45)} 100%{opacity:1;transform:scaleX(1.12)}}
-      .c55-tongue{animation:c55-tongue 0.17s ease-out infinite alternate}
-    `,
-    halftonePattern('c55-ht', { spacing: 11, r: 3.1, fill: '#080808', opacity: 0.24, angle: 26 }),
-    `<polygon points="-420,0 280,0 200,300 -420,300" fill="url(#c55-ht)"/>
-    <polygon points="680,0 1380,0 1380,300 760,300" fill="url(#c55-ht)"/>
-    <g class="c55-focus" style="transform-box:view-box;transform-origin:480px 135px">` +
-      sunburstRays({ cx: 480, cy: 135, count: 16, r: 780, color: '#FFFFFF', opacity: 0.24 }) +
-    `</g>
-    <polyline points="480,50 470,86 490,116 472,148 488,184" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-    <g class="c55-sway-a" style="transform-box:view-box;transform-origin:330px 265px">
-      <path d="M196,274 C244,242 354,236 356,198 C358,164 274,166 276,120 C278,86 312,68 344,70 L348,88 C322,90 306,102 308,122 C310,148 394,148 392,198 C390,256 268,264 196,274 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
-      <path d="M196,274 C244,242 354,236 356,198 C358,164 274,166 276,120 C278,86 312,68 344,70 L348,88 C322,90 306,102 308,122 C310,148 394,148 392,198 C390,256 268,264 196,274 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
-      <polygon points="292,126 300,116 308,126 300,136" fill="#FFD200"/><polygon points="326,154 338,148 344,160 332,166" fill="#FFD200"/>
-      <polygon points="366,192 378,186 382,200 370,206" fill="#FFD200"/><polygon points="324,236 338,232 342,244 328,248" fill="#FFFFFF"/>
-      <path d="M330,62 L374,56 L416,74 L404,88 L368,86 L396,96 L354,102 L326,88 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"/>
-      <path d="M330,62 L374,56 L416,74 L404,88 L368,86 L396,96 L354,102 L326,88 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
-      <polygon points="392,86 398,98 403,86" fill="#FFFFFF"/>
-      <circle cx="374" cy="72" r="8.5" fill="#FFFFFF"/><rect x="373" y="66" width="3.5" height="12" rx="1.5" fill="#080808"/>
-      <path d="M402,86 L448,86 L464,76 M448,86 L464,96" class="c55-tongue" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:402px 86px"/>
+      @keyframes c55-sway-a{0%{transform:rotate(-4deg) translateY(3px)} 100%{transform:rotate(4deg) translateY(-4px)}}
+      .c55-sway-a{animation:c55-sway-a 0.55s ease-in-out infinite alternate}
+      @keyframes c55-sway-b{0%{transform:rotate(-4deg) translateY(3px)} 100%{transform:rotate(4deg) translateY(-4px)}}
+      .c55-sway-b{animation:c55-sway-b 0.55s ease-in-out -0.28s infinite alternate}
+      @keyframes c55-tongue{0%{opacity:0.25;transform:scaleX(0.45)} 100%{opacity:1;transform:scaleX(1.12)}}
+      .c55-tongue{animation:c55-tongue 0.18s ease-out infinite alternate}
+    `, '', `
+    <circle cx="480" cy="42" r="26" fill="#FFFFFF" stroke="#080808" stroke-width="5"/>
+    <path d="M480,4 L480,12 M480,72 L480,80 M442,42 L450,42 M510,42 L518,42 M453,15 L459,21 M501,63 L507,69 M507,15 L501,21 M459,63 L453,69" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-420,214 Q-160,174 120,212 Q440,248 760,206 Q1080,170 1380,214 L1380,340 L-420,340 Z" fill="#FFFFFF" stroke="#080808" stroke-width="5"/>
+    <path d="M128,236 L128,120 C128,108 148,108 148,120 L148,236 M128,168 L108,168 C100,168 98,158 98,144 L98,136 C98,128 112,128 112,136 L112,154 L128,154 M148,158 L168,158 C176,158 178,148 178,134 L178,126 C178,118 164,118 164,126 L164,144 L148,144" fill="#080808" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M138,118 L138,224" fill="none" stroke="#FFD200" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M812,236 L812,116 C812,104 832,104 832,116 L832,236 M812,162 L792,162 C784,162 782,152 782,138 L782,130 C782,122 796,122 796,130 L796,148 L812,148 M832,152 L852,152 C860,152 862,142 862,128 L862,120 C862,112 848,112 848,120 L848,138 L832,138" fill="#080808" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M822,114 L822,222" fill="none" stroke="#FFD200" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-420,240 Q-120,214 220,244 Q560,268 920,236 Q1160,216 1380,242 L1380,340 L-420,340 Z" fill="#080808" stroke="#080808" stroke-width="5"/>
+    <path d="M40,268 Q180,256 340,268 M560,268 Q720,256 880,268" fill="none" stroke="#FFD200" stroke-width="4.5" stroke-linecap="round"/>
+    <g class="c55-sway-a" style="transform-box:view-box;transform-origin:314px 228px">
+      <path d="M366,74 L272,74 L272,144 C326,130 368,154 368,190 C368,224 314,242 256,222" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M366,74 L272,74 L272,144 C326,130 368,154 368,190 C368,224 314,242 256,222" fill="none" stroke="#080808" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="264,104 272,94 280,104 272,114" fill="#FFD200"/><polygon points="314,132 326,134 322,146 310,144" fill="#FFD200"/>
+      <polygon points="358,176 370,180 364,192 352,188" fill="#FFD200"/><polygon points="316,218 326,222 318,232 308,228" fill="#FFD200"/>
+      <circle cx="248" cy="220" r="10" fill="#FFFFFF" stroke="#080808" stroke-width="4"/>
+      <circle cx="234" cy="214" r="8" fill="#FFD200" stroke="#080808" stroke-width="3.5"/>
+      <circle cx="222" cy="208" r="6" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>
+      <path d="M354,56 L402,64 L404,80 L368,88 L354,84 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="382" cy="70" r="7" fill="#FFFFFF"/><rect x="381" y="65" width="3" height="10" rx="1.5" fill="#080808"/>
+      <path d="M402,74 L434,74 L448,66 M434,74 L448,82" class="c55-tongue" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:402px 74px"/>
     </g>
-    <g class="c55-sway-b" style="transform-box:view-box;transform-origin:630px 265px">
-      <path d="M764,274 C716,242 606,236 604,198 C602,164 686,166 684,120 C682,86 648,68 616,70 L612,88 C638,90 654,102 652,122 C650,148 566,148 568,198 C570,256 692,264 764,274 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
-      <path d="M764,274 C716,242 606,236 604,198 C602,164 686,166 684,120 C682,86 648,68 616,70 L612,88 C638,90 654,102 652,122 C650,148 566,148 568,198 C570,256 692,264 764,274 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
-      <polygon points="668,126 660,116 652,126 660,136" fill="#FFD200"/><polygon points="634,154 622,148 616,160 628,166" fill="#FFD200"/>
-      <polygon points="594,192 582,186 578,200 590,206" fill="#FFD200"/><polygon points="636,236 622,232 618,244 632,248" fill="#FFFFFF"/>
-      <path d="M630,62 L586,56 L544,74 L556,88 L592,86 L564,96 L606,102 L634,88 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"/>
-      <path d="M630,62 L586,56 L544,74 L556,88 L592,86 L564,96 L606,102 L634,88 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
-      <polygon points="568,86 562,98 557,86" fill="#FFFFFF"/>
-      <circle cx="586" cy="72" r="8.5" fill="#FFFFFF"/><rect x="583.5" y="66" width="3.5" height="12" rx="1.5" fill="#080808"/>
-      <path d="M558,86 L512,86 L496,76 M512,86 L496,96" class="c55-tongue" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:558px 86px"/>
+    <g class="c55-sway-b" style="transform-box:view-box;transform-origin:638px 228px">
+      <path d="M690,74 L596,74 L596,144 C650,130 692,154 692,190 C692,224 638,242 580,222" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M690,74 L596,74 L596,144 C650,130 692,154 692,190 C692,224 638,242 580,222" fill="none" stroke="#080808" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="588,104 596,94 604,104 596,114" fill="#FFD200"/><polygon points="638,132 650,134 646,146 634,144" fill="#FFD200"/>
+      <polygon points="682,176 694,180 688,192 676,188" fill="#FFD200"/><polygon points="640,218 650,222 642,232 632,228" fill="#FFD200"/>
+      <circle cx="572" cy="220" r="10" fill="#FFFFFF" stroke="#080808" stroke-width="4"/>
+      <circle cx="558" cy="214" r="8" fill="#FFD200" stroke="#080808" stroke-width="3.5"/>
+      <circle cx="546" cy="208" r="6" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>
+      <path d="M678,56 L726,64 L728,80 L692,88 L678,84 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="706" cy="70" r="7" fill="#FFFFFF"/><rect x="705" y="65" width="3" height="10" rx="1.5" fill="#080808"/>
+      <path d="M726,74 L758,74 L772,66 M758,74 L772,82" class="c55-tongue" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:726px 74px"/>
     </g>`
     ),
 
@@ -1151,6 +1220,54 @@ window.BingoApp = window.BingoApp || {};
     <circle cx="220" cy="228" r="24" class="c59-wheel" fill="#080808" stroke="#FFFFFF" stroke-width="4.5" style="transform-box:view-box;transform-origin:220px 228px"/>
     <circle cx="664" cy="232" r="22" class="c59-wheel" fill="#080808" stroke="#FFFFFF" stroke-width="4" style="transform-box:view-box;transform-origin:664px 232px"/>
     <rect x="330" y="213" width="244" height="14" rx="7" class="c59-piston" fill="#FFFFFF" stroke="#080808" stroke-width="3.5"/>`
+    ),
+
+    66: buildSvg(`
+      @keyframes c66-prawn{0%{transform:translateY(-3px) rotate(-1.5deg)} 100%{transform:translateY(3px) rotate(1.5deg)}}
+      .c66-prawn{animation:c66-prawn 0.65s ease-in-out infinite alternate}
+      @keyframes c66-claw{0%{transform:translateY(0px) rotate(0deg)} 8%{transform:translateY(-10px) rotate(6deg)} 14%{transform:translateY(6px) rotate(-8deg)} 20%{transform:translateY(-9px) rotate(6deg)} 27%{transform:translateY(6px) rotate(-8deg)} 35%{transform:translateY(0px) rotate(0deg)} 56%{transform:translateY(0px) rotate(0deg)} 62%{transform:translateY(-10px) rotate(6deg)} 68%{transform:translateY(6px) rotate(-8deg)} 74%{transform:translateY(-9px) rotate(6deg)} 80%{transform:translateY(6px) rotate(-8deg)} 88%,100%{transform:translateY(0px) rotate(0deg)}}
+      .c66-claw{animation:c66-claw 2.6s ease-out forwards}
+      @keyframes c66-click{0%,12%{opacity:0;transform:scale(0.4)} 15%{opacity:1;transform:scale(1.18)} 21%{opacity:0;transform:scale(1.35)} 25%{opacity:0;transform:scale(0.4)} 28%{opacity:1;transform:scale(1.18)} 34%{opacity:0;transform:scale(1.35)} 66%{opacity:0;transform:scale(0.4)} 69%{opacity:1;transform:scale(1.18)} 75%{opacity:0;transform:scale(1.35)} 78%{opacity:0;transform:scale(0.4)} 81%{opacity:1;transform:scale(1.18)} 87%,100%{opacity:0;transform:scale(1.35)}}
+      .c66-click{animation:c66-click 2.6s ease-out both}
+      @keyframes c66-cursor{0%{transform:scale(1)} 14%{transform:scale(0.82) translate(2px,2px)} 20%{transform:scale(1)} 27%{transform:scale(0.82) translate(2px,2px)} 35%{transform:scale(1)} 68%{transform:scale(0.82) translate(2px,2px)} 74%{transform:scale(1)} 80%{transform:scale(0.82) translate(2px,2px)} 88%,100%{transform:scale(1)}}
+      .c66-cursor{animation:c66-cursor 2.6s ease-out forwards}
+    `, '', `
+    <rect x="-420" y="236" width="1800" height="84" fill="#080808" stroke="#FFFFFF" stroke-width="5"/>
+    <path d="M470,198 Q488,226 502,224" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <path d="M470,198 Q488,226 502,224" fill="none" stroke="#080808" stroke-width="4" stroke-linecap="round"/>
+    <rect x="310" y="202" width="28" height="32" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="276" y="226" width="96" height="12" rx="4" fill="#FFFFFF" stroke="#080808" stroke-width="4"/>
+    <rect x="310" y="198" width="28" height="30" fill="#080808"/>
+    <rect x="174" y="24" width="300" height="178" rx="12" fill="#080808" stroke="#FFFFFF" stroke-width="12"/>
+    <rect x="174" y="24" width="300" height="178" rx="12" fill="#080808" stroke="#080808" stroke-width="4"/>
+    <rect x="187" y="37" width="274" height="152" rx="6" fill="#080808" stroke="#FFFFFF" stroke-width="4"/>
+    <rect x="191" y="41" width="266" height="20" rx="4" fill="#FFFFFF"/>
+    <circle cx="204" cy="51" r="3.5" fill="#080808"/><circle cx="216" cy="51" r="3.5" fill="#080808"/><circle cx="228" cy="51" r="3.5" fill="#080808"/>
+    <rect x="244" y="46" width="186" height="10" rx="4" fill="#FFD200" stroke="#080808" stroke-width="2"/>
+    <text x="316" y="110" font-family="Arial, sans-serif" font-size="31" font-weight="900" text-anchor="end" fill="#FFFFFF">Prawn</text>
+    <rect x="322" y="81" width="78" height="36" rx="7" fill="#FFD200"/>
+    <text x="361" y="110" font-family="Arial, sans-serif" font-size="31" font-weight="900" text-anchor="middle" fill="#080808">Hub</text>
+    <rect x="204" y="134" width="74" height="38" rx="4" fill="#FFFFFF"/>
+    <rect x="287" y="134" width="74" height="38" rx="4" fill="#FFFFFF"/>
+    <rect x="370" y="134" width="74" height="38" rx="4" fill="#FFFFFF"/>
+    <polygon points="316,143 316,163 334,153" fill="#FFD200" stroke="#080808" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="326,158 326,184 333,178 339,189 344,186 338,175 347,174" class="c66-cursor" fill="#FFFFFF" stroke="#080808" stroke-width="3" stroke-linejoin="round" style="transform-box:view-box;transform-origin:326px 158px"/>
+    <path d="M496,236 C496,214 514,208 536,208 C556,208 572,216 572,236 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M496,236 C496,214 514,208 536,208 C556,208 572,216 572,236 Z" fill="#FFFFFF" stroke="#080808" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M526,208 L526,222 L500,222" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M494,198 L478,186 M510,188 L504,168 M532,190 L542,172" class="c66-click" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" style="transform-box:view-box;transform-origin:514px 196px"/>
+    <g class="c66-prawn" style="transform-box:view-box;transform-origin:680px 150px">
+      <path d="M582,84 C544,64 510,64 484,80 M586,96 C546,84 512,88 492,106" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+      <path d="M582,84 C544,64 510,64 484,80 M586,96 C546,84 512,88 492,106" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M554,108 C554,66 608,44 662,56 C714,68 746,112 746,162 C746,184 756,200 772,208 L802,196 L798,216 L816,222 L792,232 L760,228 C734,218 714,194 708,164 C702,134 676,114 644,116 C618,118 600,134 574,132 C558,130 554,120 554,108 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
+      <path d="M554,108 C554,66 608,44 662,56 C714,68 746,112 746,162 C746,184 756,200 772,208 L802,196 L798,216 L816,222 L792,232 L760,228 C734,218 714,194 708,164 C702,134 676,114 644,116 C618,118 600,134 574,132 C558,130 554,120 554,108 Z" fill="#FFFFFF" stroke="#080808" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M622,55 C626,80 622,102 612,118 M658,58 C666,84 662,104 650,118 M694,72 C704,96 700,116 686,128 M724,98 C734,122 728,142 712,150 M740,134 C746,154 736,174 716,178" fill="none" stroke="#FFD200" stroke-width="6" stroke-linecap="round"/>
+      <path d="M622,55 C626,80 622,102 612,118 M658,58 C666,84 662,104 650,118 M694,72 C704,96 700,116 686,128 M724,98 C734,122 728,142 712,150 M740,134 C746,154 736,174 716,178" fill="none" stroke="#080808" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="586" cy="84" r="10" fill="#080808"/><circle cx="583" cy="81" r="3.5" fill="#FFFFFF"/>
+      <path d="M612,130 L602,156 L610,168 M632,126 L622,156 L630,168" fill="none" stroke="#080808" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M592,130 L560,174 L518,204 L506,200 L516,214 L530,208 L524,202" class="c66-claw" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:592px 130px"/>
+      <path d="M592,130 L560,174 L518,204 L506,200 L516,214 L530,208 L524,202" class="c66-claw" fill="none" stroke="#080808" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:592px 130px"/>
+    </g>`
     ),
 
     67: buildSvg(`
