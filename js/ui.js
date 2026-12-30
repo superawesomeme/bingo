@@ -22,6 +22,7 @@ window.BingoApp = window.BingoApp || {};
         () => this.audio.playCalloutExit()
       );
 
+      this.isTestMode = Boolean(window.BINGO_TEST_MODE);
       this.lastDrawTime = 0;
       this.pendingAdvanceTimer = null;
       this.pendingCalloutTimer = null;
@@ -102,7 +103,21 @@ window.BingoApp = window.BingoApp || {};
           cell.className = num === null ? 'board-cell board-cell--blank' : 'board-cell';
           if (num !== null) {
             cell.dataset.num = String(num);
-            if (this.callouts.hasCallout(num)) {
+            if (this.isTestMode) {
+              cell.classList.add('is-test-clickable');
+              if (this.callouts.hasCallout(num)) {
+                cell.classList.add('has-callout');
+              }
+              cell.addEventListener('click', () => {
+                if (this.store.state.drawnNumbers.includes(num)) {
+                  if (this.callouts.hasCallout(num)) {
+                    this._triggerCallout(num);
+                  }
+                } else {
+                  this.handleDraw(num);
+                }
+              });
+            } else if (this.callouts.hasCallout(num)) {
               cell.classList.add('has-callout');
               cell.addEventListener('click', () => this._triggerCallout(num));
             }
@@ -277,14 +292,14 @@ window.BingoApp = window.BingoApp || {};
       return this.store.state.settings.animations && !reduced;
     }
 
-    handleDraw() {
+    handleDraw(forcedNumber) {
       if (this.isTransitioning || this.store.state.finished || this.store.state.awaitingNextGame) return;
       this._cancelPendingCallout();
       this.callouts.clear();
       this.audio.stopCallout();
 
       const prevBalls = this.store.getBallDisplay();
-      const picked = this.store.drawNextNumber();
+      const picked = this.store.drawNextNumber(forcedNumber);
       if (picked === null) return;
 
       this.lastDrawTime = performance.now();

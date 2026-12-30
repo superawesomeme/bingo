@@ -151,11 +151,22 @@ window.BingoApp = window.BingoApp || {};
       this.state.screen = 'gameplay';
     }
 
-    drawNextNumber() {
+    drawNextNumber(forcedNumber) {
       if (this.state.finished || this.state.awaitingNextGame || this.state.drawnNumbers.length >= 90) {
         return null;
       }
       const drawnSet = new Set(this.state.drawnNumbers);
+
+      if (forcedNumber !== undefined && forcedNumber !== null) {
+        const num = Number(forcedNumber);
+        if (!Number.isInteger(num) || num < 1 || num > 90 || drawnSet.has(num)) {
+          return null;
+        }
+        this._pushUndoSnapshot();
+        this.state.drawnNumbers.push(num);
+        return num;
+      }
+
       const remaining = [];
       for (let n = 1; n <= 90; n++) {
         if (!drawnSet.has(n)) remaining.push(n);

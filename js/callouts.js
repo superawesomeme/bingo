@@ -178,6 +178,188 @@ window.BingoApp = window.BingoApp || {};
     return `<g${cls}${style}><g transform="translate(${x},${y}) scale(${s})"><path d="M0,-14 C7,-4 10,3 10,8 A10,10 0 1,1 -10,8 C-10,3 -7,-4 0,-14 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.5" stroke-linejoin="round"/><path d="M-4,4 A5,6 0 0,0 -2,12" fill="none" stroke="#080808" stroke-width="2" stroke-linecap="round"/></g></g>`;
   }
 
+  // Classic 1950s pie-cut cartoon eye (black pupil with crisp white wedge cutout)
+  function pieEye(opts) {
+    const o = opts || {};
+    const cx = o.cx || 0;
+    const cy = o.cy || 0;
+    const r = o.r || 11;
+    const dir = o.dir === 'left' ? -1 : 1;
+    const cls = o.cls ? ` class="${o.cls}"` : '';
+    const style = o.style ? ` style="${o.style}"` : '';
+    const wx1 = (cx + dir * r * 0.92).toFixed(1);
+    const wy1 = (cy - r * 0.45).toFixed(1);
+    const wx2 = (cx + dir * r * 0.92).toFixed(1);
+    const wy2 = (cy + r * 0.25).toFixed(1);
+    return `<g${cls}${style}><circle cx="${cx}" cy="${cy}" r="${(r * 1.28).toFixed(1)}" fill="#FFFFFF" stroke="#080808" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#080808"/><polygon points="${cx},${cy} ${wx1},${wy1} ${wx2},${wy2}" fill="#FFFFFF"/></g>`;
+  }
+
+  // Mid-century 1950s sharp 4-point atomic starburst
+  function atomicStar(opts) {
+    const o = opts || {};
+    const cx = o.cx || 0;
+    const cy = o.cy || 0;
+    const r = o.r || 18;
+    const ir = (r * 0.2).toFixed(1);
+    const fill = o.fill || '#FFFFFF';
+    const stroke = o.stroke || '#080808';
+    const sw = o.strokeWidth !== undefined ? o.strokeWidth : 2.8;
+    const cls = o.cls ? ` class="${o.cls}"` : '';
+    const style = o.style ? ` style="${o.style}"` : '';
+    const pts = `${cx},${(cy - r).toFixed(1)} ${(cx + Number(ir)).toFixed(1)},${(cy - Number(ir)).toFixed(1)} ${(cx + r).toFixed(1)},${cy} ${(cx + Number(ir)).toFixed(1)},${(cy + Number(ir)).toFixed(1)} ${cx},${(cy + r).toFixed(1)} ${(cx - Number(ir)).toFixed(1)},${(cy + Number(ir)).toFixed(1)} ${(cx - r).toFixed(1)},${cy} ${(cx - Number(ir)).toFixed(1)},${(cy - Number(ir)).toFixed(1)}`;
+    return `<polygon${cls} points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"${style}/>`;
+  }
+
+  // Jaunty 1950s cartoon music note with white sticker outline
+  function vintageNote(opts) {
+    const o = opts || {};
+    const x = o.x || 0;
+    const y = o.y || 0;
+    const s = o.scale !== undefined ? o.scale : 1;
+    const cls = o.cls ? ` class="${o.cls}"` : '';
+    const style = o.style ? ` style="${o.style}"` : '';
+    return `<g${cls}${style}><g transform="translate(${x},${y}) scale(${s})"><path d="M-12,12 A10,8 0 1,1 -2,12 L-2,-20 L18,-26 L18,-14 L4,-10 L4,12" fill="#080808" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-12" cy="12" rx="10" ry="7.5" fill="#080808"/><path d="M-4,12 L-4,-20 L18,-26 L18,-15 L3,-11 L3,12" fill="#080808"/></g></g>`;
+  }
+
+  // 1950s cartoon action dust puff with inner swirl
+  function dustPuff(opts) {
+    const o = opts || {};
+    const cx = o.cx || 0;
+    const cy = o.cy || 0;
+    const s = o.scale !== undefined ? o.scale : 1;
+    const cls = o.cls ? ` class="${o.cls}"` : '';
+    const style = o.style ? ` style="${o.style}"` : '';
+    return `<g${cls}${style}><g transform="translate(${cx},${cy}) scale(${s})"><path d="M-26,10 C-36,10 -38,-6 -24,-10 C-22,-24 -2,-26 6,-16 C18,-24 34,-14 30,0 C40,4 36,18 22,16 L-20,16 C-24,16 -26,13 -26,10 Z" fill="#FFFFFF" stroke="#080808" stroke-width="4" stroke-linejoin="round"/><path d="M-10,2 C-4,-6 8,-4 8,4" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round"/></g></g>`;
+  }
+
+  // Retro 1950s comic koala clinging to a eucalyptus tree in the natural silhouette of a number 3
+  function koalaThreeUnit(opts) {
+    const o = opts || {};
+    const tx = o.tx !== undefined ? o.tx : 420;
+    const scale = o.scale !== undefined ? o.scale : 1;
+    const furPat = o.furPat || 'c3-fur';
+    const koalaCls = o.koalaCls || 'c3-koala';
+    const leafCls = o.leafCls || 'c3-leaf';
+    const hasTwig = Boolean(o.hasTwig);
+    const wink = Boolean(o.wink);
+
+    // Local coordinates centered around trunk x=0, vertical center y=150
+    return `<g transform="translate(${tx},150) scale(${scale}) translate(0,-150)">
+      <!-- Left eucalyptus twigs & pointed gum-leaf clusters (kept clear of the right-side '3' silhouette) -->
+      <path d="M-14,96 Q-46,78 -72,54" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+      <path d="M-14,96 Q-46,78 -72,54" fill="none" stroke="#080808" stroke-width="5.5" stroke-linecap="round"/>
+      <g class="${leafCls}" style="transform-box:view-box;transform-origin:-68px 56px">
+        <path d="M-70,55 C-92,38 -114,40 -124,55 C-108,67 -86,66 -70,55 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M-72,55 Q-96,52 -118,55" fill="none" stroke="#080808" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M-68,55 C-76,32 -94,22 -108,30 C-100,46 -84,54 -68,55 Z" fill="#FFD200" stroke="#080808" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M-70,54 Q-86,42 -102,32" fill="none" stroke="#080808" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M-54,70 C-72,72 -86,86 -84,102 C-66,98 -54,84 -54,70 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M-56,72 Q-70,84 -80,97" fill="none" stroke="#080808" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+
+      <path d="M-14,198 Q-46,214 -68,236" fill="none" stroke="#FFFFFF" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M-14,198 Q-46,214 -68,236" fill="none" stroke="#080808" stroke-width="5" stroke-linecap="round"/>
+      <g class="${leafCls}" style="animation-delay:-0.35s;transform-box:view-box;transform-origin:-64px 234px">
+        <path d="M-66,235 C-88,232 -108,242 -112,258 C-94,262 -76,250 -66,235 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M-68,236 Q-88,244 -106,255" fill="none" stroke="#080808" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M-50,220 C-68,208 -86,210 -94,224 C-78,232 -62,228 -50,220 Z" fill="#FFD200" stroke="#080808" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M-52,220 Q-70,218 -88,223" fill="none" stroke="#080808" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+
+      <!-- Far-side koala paw tips peeking around the left edge of the trunk -->
+      <ellipse cx="-20" cy="133" rx="6" ry="8" fill="#FFFFFF" stroke="#080808" stroke-width="3.4"/>
+      <ellipse cx="-20" cy="222" rx="6" ry="8.5" fill="#FFFFFF" stroke="#080808" stroke-width="3.4"/>
+
+      <!-- Organic eucalyptus trunk -->
+      <path d="M-19,-24 Q-14,150 -20,324 L17,324 Q13,150 18,-24 Z" fill="#080808" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-8,14 Q-5,48 -8,78 M5,96 Q7,138 4,174 M-7,196 Q-4,238 -7,278" fill="none" stroke="#FFD200" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M4,24 L4,58 M-6,118 L-6,158 M5,216 L5,256" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+
+      <!-- Animated Cuddly Koala naturally forming a bold '3' -->
+      <g class="${koalaCls}" style="transform-box:view-box;transform-origin:42px 150px">
+        <!-- Crisp white comic sticker halo around the entire koala '3' silhouette -->
+        <g stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+          <!-- Left fluffy ear (reaches left toward trunk to form top-left of the '3') -->
+          <path d="M40,56 C26,38 2,40 -2,58 L-7,57 L-3,65 C-5,76 4,86 17,86 L15,91 L24,87 C32,87 40,81 43,72 Z"/>
+          <!-- Right fluffy ear (forms top-right curve of the '3') -->
+          <path d="M97,56 C110,38 133,42 137,60 L142,59 L138,67 C140,78 131,88 118,88 L120,93 L111,89 C103,89 96,82 94,73 Z"/>
+          <!-- Head -->
+          <ellipse cx="69" cy="87" rx="40" ry="34"/>
+          <!-- Plump chubby body + hugging front arm (middle bar of '3') + hind leg (bottom loop of '3') -->
+          <path d="M56,116 L88,118 C92,126 90,132 84,137 C118,144 136,174 128,210 C120,244 82,257 42,248 C20,244 4,239 -4,235 C-12,231 -10,215 2,216 C18,218 36,220 50,217 C67,213 74,198 71,180 C68,163 56,154 38,152 L-3,149 C-13,148 -13,131 -3,131 L44,129 C51,129 55,124 56,116 Z"/>
+          <!-- Fluffy round koala stub tail -->
+          <circle cx="129" cy="208" r="11"/>
+        </g>
+
+        <!-- Fluffy round white koala stub tail -->
+        <circle cx="129" cy="208" r="11" fill="#FFFFFF" stroke="#080808" stroke-width="4.5"/>
+
+        <!-- Plump chubby Koala Torso, Front Hugging Arm (middle bar of '3'), and Chubby Hind Leg (bottom of '3') -->
+        <path d="M56,116 L88,118 C92,126 90,132 84,137 C118,144 136,174 128,210 C120,244 82,257 42,248 C20,244 4,239 -4,235 C-12,231 -10,215 2,216 C18,218 36,220 50,217 C67,213 74,198 71,180 C68,163 56,154 38,152 L-3,149 C-13,148 -13,131 -3,131 L44,129 C51,129 55,124 56,116 Z" fill="#FFFFFF"/>
+        <path d="M56,116 L88,118 C92,126 90,132 84,137 C118,144 136,174 128,210 C120,244 82,257 42,248 C20,244 4,239 -4,235 C-12,231 -10,215 2,216 C18,218 36,220 50,217 C67,213 74,198 71,180 C68,163 56,154 38,152 L-3,149 C-13,148 -13,131 -3,131 L44,129 C51,129 55,124 56,116 Z" fill="url(#${furPat})" stroke="#080808" stroke-width="5" stroke-linejoin="round"/>
+
+        <!-- Lush pure-white fluffy chest & curved belly patch -->
+        <path d="M64,151 C85,156 96,177 91,199 C87,214 75,221 58,219 C71,211 75,196 72,179 C69,165 66,157 64,151 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Cute chubby thigh / haunch curve -->
+        <path d="M62,226 C72,212 92,210 103,222" fill="none" stroke="#080808" stroke-width="3.6" stroke-linecap="round"/>
+
+        <!-- Big Fluffy Tufted Left Koala Ear (reaches toward trunk as top-left terminal of the '3') -->
+        <path d="M40,56 C26,38 2,40 -2,58 L-7,57 L-3,65 C-5,76 4,86 17,86 L15,91 L24,87 C32,87 40,81 43,72 Z" fill="#FFFFFF"/>
+        <path d="M40,56 C26,38 2,40 -2,58 L-7,57 L-3,65 C-5,76 4,86 17,86 L15,91 L24,87 C32,87 40,81 43,72 Z" fill="url(#${furPat})" stroke="#080808" stroke-width="4.6" stroke-linejoin="round"/>
+        <path d="M33,63 C25,53 12,54 9,63 C7,70 12,78 21,79 C29,80 35,72 33,63 Z" fill="#FFFFFF" stroke="#080808" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M27,65 L17,62 M26,71 L15,72" stroke="#080808" stroke-width="2.1" stroke-linecap="round"/>
+
+        <!-- Big Fluffy Tufted Right Koala Ear (top-right arch of the '3') -->
+        <path d="M97,56 C110,38 133,42 137,60 L142,59 L138,67 C140,78 131,88 118,88 L120,93 L111,89 C103,89 96,82 94,73 Z" fill="#FFFFFF"/>
+        <path d="M97,56 C110,38 133,42 137,60 L142,59 L138,67 C140,78 131,88 118,88 L120,93 L111,89 C103,89 96,82 94,73 Z" fill="url(#${furPat})" stroke="#080808" stroke-width="4.6" stroke-linejoin="round"/>
+        <path d="M104,64 C112,54 125,55 128,64 C130,71 125,79 116,80 C108,81 102,73 104,64 Z" fill="#FFFFFF" stroke="#080808" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M110,66 L120,63 M111,72 L122,73" stroke="#080808" stroke-width="2.1" stroke-linecap="round"/>
+
+        <!-- Wide Chubby-Cheeked Koala Head (with fluffy cheek fur tufts!) -->
+        <path d="M30,89 C28,64 47,50 69,50 C91,50 110,64 108,89 L113,94 L106,99 C102,115 87,123 69,123 C51,123 36,115 32,99 L25,94 Z" fill="#FFFFFF"/>
+        <path d="M30,89 C28,64 47,50 69,50 C91,50 110,64 108,89 L113,94 L106,99 C102,115 87,123 69,123 C51,123 36,115 32,99 L25,94 Z" fill="url(#${furPat})" stroke="#080808" stroke-width="4.8" stroke-linejoin="round"/>
+        <!-- Cute crown fur tuft -->
+        <path d="M60,51 L63,43 L69,49 L75,43 L78,51" fill="#FFFFFF" stroke="#080808" stroke-width="3.2" stroke-linejoin="round"/>
+
+        <!-- Soft white inner face / chubby cheek mask -->
+        <path d="M35,95 C35,79 49,71 69,71 C89,71 103,79 103,95 C103,112 89,121 69,121 C49,121 35,112 35,95 Z" fill="#FFFFFF"/>
+
+        <!-- Rosy theme-accent cheek ovals -->
+        <ellipse cx="45" cy="101" rx="6.2" ry="3.8" fill="#FFD200" stroke="#080808" stroke-width="1.8"/>
+        <ellipse cx="93" cy="101" rx="6.2" ry="3.8" fill="#FFD200" stroke="#080808" stroke-width="1.8"/>
+
+        <!-- Expressive 1950s cartoon eyebrows & eyes -->
+        <path d="M44,75 Q50,70 56,74 M82,74 Q88,70 94,75" fill="none" stroke="#080808" stroke-width="2.6" stroke-linecap="round"/>
+        ${wink
+          ? `<path d="M45,86 Q51,79 57,86" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round"/>`
+          : `<ellipse cx="51" cy="86" rx="4.3" ry="5.5" fill="#080808"/><circle cx="49.5" cy="83.6" r="1.8" fill="#FFFFFF"/>`
+        }
+        <ellipse cx="87" cy="86" rx="4.3" ry="5.5" fill="#080808"/>
+        <circle cx="85.5" cy="83.6" r="1.8" fill="#FFFFFF"/>
+
+        <!-- Iconic big glossy black leathery oval koala nose -->
+        <rect x="59" y="81" width="20" height="26" rx="10" fill="#080808" stroke="#080808" stroke-width="1.5"/>
+        <ellipse cx="65.5" cy="88.5" rx="3.2" ry="4.8" fill="#FFFFFF"/>
+        <circle cx="65" cy="102.5" r="1.4" fill="#FFFFFF" opacity="0.75"/>
+        <circle cx="73" cy="102.5" r="1.4" fill="#FFFFFF" opacity="0.75"/>
+
+        <!-- Sweet happy koala smile (+ optional eucalyptus leaf twig) -->
+        <path d="M60,111.5 Q64.5,116.5 69,111.5 Q73.5,116.5 78,111.5" fill="none" stroke="#080808" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        ${hasTwig ? `
+          <path d="M75,114 Q91,118 104,112" fill="none" stroke="#080808" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M98,114 C107,104 121,107 119,118 C111,125 100,121 98,114 Z" fill="#FFD200" stroke="#080808" stroke-width="2.8" stroke-linejoin="round"/>
+        ` : ''}
+
+        <!-- Front & Hind Clawed White Koala Paws hugging the eucalyptus trunk -->
+        <g fill="#FFFFFF" stroke="#080808" stroke-width="3.6" stroke-linejoin="round">
+          <rect x="-15" y="130" width="20" height="19" rx="8.5"/>
+          <rect x="-15" y="216" width="21" height="20" rx="9"/>
+        </g>
+        <path d="M-14,136.5 L-4,136.5 M-14,142.5 L-4,142.5 M-14,223 L-3,223 M-14,229.5 L-3,229.5" stroke="#080808" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </g>`;
+  }
+
   function buildSvg(css, defs, body) {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300"><style>${css}</style>${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>`;
   }
@@ -210,13 +392,13 @@ window.BingoApp = window.BingoApp || {};
       focusLines({ cx: 480, cy: 132, count: 44, innerR: 150, outerR: 840, color: '#080808', opacity: 0.18, seed: 11, maxWidth: 12 }) +
     `</g>` +
     sparkle4({ cx: 262, cy: 84, r: 20, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c1-star', style: 'transform-box:fill-box;transform-origin:center' }) +
-    sparkle4({ cx: 696, cy: 92, r: 18, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c1-star', style: 'animation-delay:-0.22s;transform-box:fill-box;transform-origin:center' }) +
+    atomicStar({ cx: 696, cy: 92, r: 20, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c1-star', style: 'animation-delay:-0.22s;transform-box:fill-box;transform-origin:center' }) +
     `<g class="c1-popup" style="transform-box:view-box;transform-origin:480px 280px">
       <path d="M392,216 L392,48 C392,36 436,32 498,32 C560,32 604,36 604,48 L604,216 L674,254 L684,306 L312,306 L322,254 Z" fill="url(#c1-ht)"/>
       <path d="M374,204 L374,36 C374,24 418,20 480,20 C542,20 586,24 586,36 L586,204 L656,242 L666,296 L294,296 L304,242 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
       <path d="M374,204 L374,36 C374,24 418,20 480,20 C542,20 586,24 586,36 L586,204 L656,242 L666,296 L294,296 L304,242 Z" fill="#080808"/>
       <g clip-path="url(#c1-helm-clip)">
-        <path d="M518,20 L586,20 L666,296 L560,296 L518,204 Z" fill="#23252E"/>
+        <path d="M518,20 L586,20 L666,296 L560,296 L518,204 Z" fill="url(#c1-ht)"/>
         <polygon points="340,10 390,10 332,305 282,305" class="c1-gleam" fill="#FFFFFF" opacity="0.28"/>
       </g>
       <path d="M392,46 L410,42 L406,196 L388,196 Z" fill="#FFFFFF" opacity="0.26"/>
@@ -290,11 +472,9 @@ window.BingoApp = window.BingoApp || {};
       <path d="M472,82 C474,64 494,56 510,59" fill="none" stroke="#FFD200" stroke-width="5.5" stroke-linecap="round"/>
       <path d="M556,112 C578,120 606,120 612,112 C606,128 574,136 552,126 Z" class="c2-jaw" fill="#FFD200" stroke="#080808" stroke-width="4.5" stroke-linejoin="round" style="transform-box:view-box;transform-origin:556px 114px"/>
       <path d="M556,98 C584,90 614,94 618,108 C600,118 572,118 552,114 C548,110 548,102 556,98 Z" fill="#FFD200" stroke="#080808" stroke-width="5.5" stroke-linejoin="round"/>
-      <circle cx="576" cy="103" r="2.8" fill="#080808"/>
-      <circle cx="534" cy="83" r="12" fill="#080808"/>
-      <circle cx="538" cy="78" r="4.5" fill="#FFFFFF"/>
-      <circle cx="530" cy="88" r="2.2" fill="#FFFFFF"/>
-      <ellipse cx="523" cy="104" rx="9.5" ry="5.5" fill="#FFD200" stroke="#080808" stroke-width="2"/>
+      <circle cx="576" cy="103" r="2.8" fill="#080808"/>` +
+      pieEye({ cx: 534, cy: 83, r: 10.5, dir: 'right' }) +
+      `<ellipse cx="523" cy="104" rx="9.5" ry="5.5" fill="#FFD200" stroke="#080808" stroke-width="2"/>
       <path d="M434,158 C460,142 496,152 492,176 C488,192 464,196 452,188 C442,196 424,186 434,158 Z" class="c2-wing" fill="#FFD200" stroke="#080808" stroke-width="5" stroke-linejoin="round" style="transform-box:view-box;transform-origin:462px 168px"/>
       <path d="M448,168 Q466,164 478,174" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round"/>
       <path d="M634,88 Q650,104 636,122 M648,80 Q670,104 650,130" class="c2-quack" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" style="transform-box:view-box;transform-origin:632px 105px"/>
@@ -306,30 +486,23 @@ window.BingoApp = window.BingoApp || {};
     ),
 
     3: buildSvg(`
-      @keyframes c3-koala{0%{transform:translateY(-4px) rotate(-2deg)} 100%{transform:translateY(5px) rotate(2deg)}}
-      .c3-koala{animation:c3-koala 0.65s ease-in-out infinite alternate}
-      @keyframes c3-leaf{0%{transform:rotate(-6deg)} 100%{transform:rotate(7deg)}}
-      .c3-leaf{animation:c3-leaf 0.9s ease-in-out infinite alternate}
-    `, '', `
-    <path d="M398,104 Q352,82 326,48" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
-    <path d="M398,104 Q352,82 326,48" fill="none" stroke="#080808" stroke-width="6" stroke-linecap="round"/>
-    <path d="M426,56 Q462,36 496,24" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-    <path d="M426,56 Q462,36 496,24" fill="none" stroke="#080808" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M326,48 C306,40 294,54 304,68 C316,74 330,62 326,48 Z M354,74 C334,76 328,94 342,102 C356,102 362,86 354,74 Z" class="c3-leaf" fill="#FFFFFF" stroke="#080808" stroke-width="4.5" stroke-linejoin="round" style="transform-box:view-box;transform-origin:342px 74px"/>
-    <path d="M496,24 C504,6 522,8 524,22 C518,34 504,34 496,24 Z M464,42 C458,24 474,14 486,24 C484,38 472,46 464,42 Z" class="c3-leaf" fill="#FFFFFF" stroke="#080808" stroke-width="4.5" stroke-linejoin="round" style="transform-box:view-box;transform-origin:486px 32px"/>
-    <rect x="396" y="-20" width="34" height="340" rx="6" fill="#080808" stroke="#FFFFFF" stroke-width="6"/>
-    <path d="M407,18 L407,68 M419,112 L419,176 M407,212 L407,274" fill="none" stroke="#FFD200" stroke-width="4" stroke-linecap="round"/>
-    <g class="c3-koala" style="transform-box:view-box;transform-origin:430px 150px">
-      <path d="M448,144 C434,130 434,86 456,64 C478,42 526,44 544,74 C562,102 544,136 512,144 C548,154 568,194 550,228 C532,258 476,262 448,238 L402,232 C394,230 394,214 404,214 L444,214 C448,188 446,164 448,144 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
-      <path d="M448,144 C434,130 434,86 456,64 C478,42 526,44 544,74 C562,102 544,136 512,144 C548,154 568,194 550,228 C532,258 476,262 448,238 L402,232 C394,230 394,214 404,214 L444,214 C448,188 446,164 448,144 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="538" cy="76" r="24" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-      <circle cx="538" cy="76" r="11" fill="#FFFFFF"/>
-      <path d="M452,126 L402,122 C392,122 392,138 402,140 L450,144 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
-      <ellipse cx="454" cy="96" rx="9" ry="14" fill="#FFFFFF"/><ellipse cx="454" cy="96" rx="6" ry="10" fill="#080808"/>
-      <circle cx="474" cy="80" r="8" fill="#FFFFFF"/><circle cx="472" cy="80" r="3.8" fill="#080808"/>
-      <path d="M468,162 C486,168 494,196 476,214" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="406" cy="130" r="4" fill="#FFD200"/><circle cx="406" cy="223" r="4" fill="#FFD200"/>
-    </g>`
+      @keyframes c3-sun{0%{transform:rotate(0deg)} 100%{transform:rotate(22.5deg)}}
+      .c3-sun{animation:c3-sun 3.4s linear infinite}
+      @keyframes c3-koala{0%{transform:translateY(-5px) rotate(-2deg) scale(0.98,1.03)} 100%{transform:translateY(6px) rotate(2deg) scale(1.03,0.97)}}
+      .c3-koala{animation:c3-koala 0.6s ease-in-out infinite alternate}
+      @keyframes c3-leaf{0%{transform:rotate(-8deg)} 100%{transform:rotate(9deg)}}
+      .c3-leaf{animation:c3-leaf 0.85s ease-in-out infinite alternate}
+      @keyframes c3-star{0%{opacity:0.3;transform:scale(0.6) rotate(-10deg)} 100%{opacity:1;transform:scale(1.2) rotate(12deg)}}
+      .c3-star{animation:c3-star 0.52s ease-in-out infinite alternate}
+    `,
+    halftonePattern('c3-ht', { spacing: 11, r: 3.1, fill: '#080808', opacity: 0.22, angle: 24 }) +
+    halftonePattern('c3-fur', { spacing: 6, r: 1.9, fill: '#080808', opacity: 0.72, angle: 20 }),
+    `<polygon points="-420,0 240,0 140,300 -420,300" fill="url(#c3-ht)"/>
+    <polygon points="720,0 1380,0 1380,300 820,300" fill="url(#c3-ht)"/>` +
+    sunburstRays({ cx: 465, cy: 150, count: 16, r: 840, color: '#FFFFFF', opacity: 0.22, cls: 'c3-sun', style: 'transform-box:view-box;transform-origin:465px 150px' }) +
+    atomicStar({ cx: 256, cy: 186, r: 17, cls: 'c3-star', style: 'transform-box:fill-box;transform-origin:center' }) +
+    atomicStar({ cx: 682, cy: 92, r: 19, cls: 'c3-star', style: 'animation-delay:-0.26s;transform-box:fill-box;transform-origin:center' }) +
+    koalaThreeUnit({ tx: 422, scale: 1.0, furPat: 'c3-fur', koalaCls: 'c3-koala', leafCls: 'c3-leaf', hasTwig: true })
     ),
 
     4: buildSvg(`
@@ -356,8 +529,8 @@ window.BingoApp = window.BingoApp || {};
       <rect x="616" y="48" width="62" height="84" rx="4" fill="#FFD200" stroke="#080808" stroke-width="5"/>
       <rect x="536" y="154" width="62" height="100" rx="4" fill="#080808"/>
       <rect x="616" y="154" width="62" height="100" rx="4" fill="#080808"/>
-      <rect x="542" y="160" width="16" height="88" rx="2" fill="#23252E"/>
-      <rect x="622" y="160" width="16" height="88" rx="2" fill="#23252E"/>
+      <rect x="542" y="160" width="16" height="88" rx="2" fill="url(#c4-ht)"/>
+      <rect x="622" y="160" width="16" height="88" rx="2" fill="url(#c4-ht)"/>
       <g class="c4-knob" style="transform-box:view-box;transform-origin:666px 142px">
         <circle cx="666" cy="142" r="12" fill="#FFD200" stroke="#080808" stroke-width="4.5"/>
         <circle cx="666" cy="142" r="4" fill="#080808"/>
@@ -376,10 +549,11 @@ window.BingoApp = window.BingoApp || {};
       <rect x="343" y="136" width="24" height="60" rx="4" fill="#FFFFFF" stroke="#080808" stroke-width="4.5" transform="rotate(-13 355 166)"/>
       <circle cx="356" cy="178" r="5" fill="#FFD200" stroke="#080808" stroke-width="2.5"/>
       <path d="M364,136 C380,104 418,90 462,92 C486,93 496,102 490,113 C499,117 500,129 489,134 C495,140 492,151 480,154 C484,162 478,171 464,172 L404,182 C384,186 372,182 368,174 Z" fill="#FFFFFF" stroke="#080808" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M402,176 L464,166 C474,165 478,160 476,154 L412,164 Z" fill="#D5DBE5"/>
+      <path d="M402,176 L464,166 C474,165 478,160 476,154 L412,164 Z" fill="url(#c4-ht)"/>
       <path d="M454,111 L489,113 M450,131 L488,134 M448,150 L479,154" fill="none" stroke="#080808" stroke-width="4.5" stroke-linecap="round"/>
       <path d="M374,134 C394,118 424,118 438,134 C446,144 438,158 420,158 L384,154" fill="#FFFFFF" stroke="#080808" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>`
+    </g>` +
+    dustPuff({ cx: 486, cy: 266, scale: 0.72, cls: 'c4-impact', style: 'transform-box:view-box;transform-origin:486px 266px' })
     ),
 
     7: buildSvg(`
@@ -402,64 +576,119 @@ window.BingoApp = window.BingoApp || {};
     <polygon points="480,0 310,260 650,260" fill="#FFFFFF" opacity="0.3"/>
     <polygon points="780,0 730,260 910,260" fill="#FFFFFF" opacity="0.24"/>
     <g class="c7-judge" style="animation-delay:0s">
-      <path d="M138,240 C138,185 162,165 198,165 C234,165 258,185 258,240 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-      <polygon points="184,172 198,215 212,172" fill="#FFFFFF"/>
-      <polygon points="190,176 206,176 202,190 194,190" fill="#FFD200"/>
-      <circle cx="198" cy="136" r="28" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-      <path d="M170,128 C174,104 218,100 226,124 C210,114 186,118 170,128 Z" fill="#FFFFFF"/>
+      <!-- Judge 1: Male — 1950s quiff, neutral expression, seamless ears, tuxedo & bow tie -->
+      <path d="M136,242 L142,191 C146,174 165,168 198,168 C220,168 232,172 240,185 L248,154 L264,154 L262,198 C261,210 250,215 236,213 L236,242 Z" fill="#080808"/>
+      <line x1="249" y1="163" x2="263" y2="163" stroke="#FFFFFF" stroke-width="3.2"/>
+      <path d="M179,168 L198,217 L217,168 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M188,156 L188,171 L198,177 L208,171 L208,156 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="181,168 188,168 196,177 183,182" fill="#FFFFFF" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+      <polygon points="215,168 208,168 200,177 213,182" fill="#FFFFFF" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M184,177 L198,183 L184,190 Z M212,177 L198,183 L212,190 Z" fill="#080808" stroke="#080808" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="195" y="180" width="6" height="6.5" rx="2" fill="#080808"/>
+      <path d="M171,123 C171,99 225,99 225,123 L225,128 C232,127 235,134 233,141 C232,146 227,148 223,146 C221,159 211,167 198,167 C185,167 175,159 173,146 C169,148 164,146 163,141 C161,134 164,127 171,128 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M167,134 Q170,137 168,141 M229,134 Q226,137 228,141" fill="none" stroke="#080808" stroke-width="2" stroke-linecap="round"/>
+      <path d="M170,131 C166,117 167,103 173,96 C166,89 169,79 182,80 C179,86 182,89 189,87 C205,83 223,89 227,105 C229,114 228,123 226,131 L221,131 L220,116 C216,108 205,107 193,109 C182,111 176,114 175,120 L174,131 Z" fill="#080808"/>
+      <path d="M180,122.5 Q186,120.5 192,122 M204,122 Q210,120.5 216,122.5" fill="none" stroke="#080808" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="187.5" cy="132.5" rx="3.2" ry="4.5" fill="#080808"/>
+      <ellipse cx="208.5" cy="132.5" rx="3.2" ry="4.5" fill="#080808"/>
+      <path d="M197.5,131.5 L196.5,141 Q196.5,143.5 200.5,143" fill="none" stroke="#080808" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M191,152.5 L205,152.5" fill="none" stroke="#080808" stroke-width="2.8" stroke-linecap="round"/>
     </g>
     <g class="c7-judge" style="animation-delay:0.08s">
-      <circle cx="348" cy="138" r="18" fill="#080808" stroke="#FFFFFF" stroke-width="4.5"/>
-      <circle cx="408" cy="138" r="18" fill="#080808" stroke="#FFFFFF" stroke-width="4.5"/>
-      <path d="M320,240 C324,186 348,166 378,166 C408,166 432,186 436,240 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-      <circle cx="378" cy="136" r="27" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-      <circle cx="350" cy="148" r="5.5" fill="#FFD200" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="406" cy="148" r="5.5" fill="#FFD200" stroke="#FFFFFF" stroke-width="2"/>
+      <!-- Judge 2: Female — Sleek curtain-parted bob, hoop earrings, smaller kiss lips, seamless neck-to-chest -->
+      <path d="M337,172 C329,142 336,96 378,96 C420,96 427,142 419,172 C411,177 401,174 396,168 L360,168 C355,174 345,177 337,172 Z" fill="#080808"/>
+      <path d="M371,158 L371,173 C369,177 356,178 344,183 C337,186 334,194 332,208 L328,242 L412,242 L410,213 C422,216 432,213 435,204 L444,151 L431,148 L420,192 C414,182 404,178 386,176 C385,175 385,173 385,158 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M342,242 L347,183 L355,181 L363,193 Q378,203 393,193 L401,181 L408,183 L412,242 Z" fill="#080808" stroke="#080808" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="348.5" cy="151" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.7"/>
+      <circle cx="407.5" cy="151" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.7"/>
+      <path d="M351,133 C351,106 405,106 405,133 C405,156 392,168 378,168 C364,168 351,156 351,133 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.6"/>
+      <path d="M343,150 C341,118 356,98 378,98 C400,98 415,118 413,150 L404,146 C404,130 395,117 377,108 C361,117 352,130 352,146 Z" fill="#080808"/>
+      <path d="M360,125 Q366.5,120.5 372.5,124 M383.5,124 Q389.5,120.5 396,125" fill="none" stroke="#080808" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="368" cy="134.5" rx="3.2" ry="4.4" fill="#080808"/>
+      <ellipse cx="388" cy="134.5" rx="3.2" ry="4.4" fill="#080808"/>
+      <path d="M365,132 L361,129.5 M391,132 L395,129.5" stroke="#080808" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M378,135.5 L377.2,142 Q377.2,144 380.2,143.5" fill="none" stroke="#080808" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M371.5,152.2 C373.2,149 376,149 378,150.8 C380,149 382.8,149 384.5,152.2 C382.6,156.8 380.2,157.5 378,157.2 C375.8,157.5 373.4,156.8 371.5,152.2 Z" fill="#080808"/>
+      <path d="M374.5,152.6 Q378,153.6 381.5,152.6" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
     </g>
     <g class="c7-judge" style="animation-delay:0.16s">
-      <path d="M542,126 C534,148 532,166 544,174 C554,168 558,154 558,140 Z" fill="#080808" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M614,126 C622,148 624,166 612,174 C602,168 598,154 598,140 Z" fill="#080808" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M518,240 C522,186 546,166 578,166 C610,166 634,186 638,240 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-      <polygon points="562,168 578,196 594,168" fill="#FFFFFF"/>
-      <path d="M558,172 Q578,186 598,172" fill="none" stroke="#FFD200" stroke-width="4.5" stroke-linecap="round"/>
-      <circle cx="578" cy="134" r="26" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-      <path d="M544,142 C540,110 558,94 578,94 C600,94 616,112 612,142 C606,122 590,114 578,118 C564,114 550,124 544,142 Z" fill="#080808" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M558,112 Q578,100 598,112" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="548" cy="152" r="4.5" fill="#FFD200" stroke="#FFFFFF" stroke-width="1.8"/>
-      <circle cx="608" cy="152" r="4.5" fill="#FFD200" stroke="#FFFFFF" stroke-width="1.8"/>
+      <!-- Judge 3: Female — Wavy 1950s hair, pearl-drop earrings, seamless neck-to-shoulders, ruffled collar -->
+      <path d="M536,166 C524,161 523,146 531,138 C523,127 527,108 543,104 C548,88 566,84 578,89 C591,84 608,88 614,104 C629,108 633,127 625,138 C633,146 631,161 620,166 C610,172 598,170 592,164 L564,164 C558,170 546,172 536,166 Z" fill="#080808"/>
+      <path d="M571,154 L571,169 C569,173 554,175 540,180 C534,183 531,192 528,208 L524,242 L612,242 L610,211 C622,214 632,211 635,202 L643,147 L630,144 L619,189 C613,179 602,175 585,172 L585,154 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M538,242 L544,194 Q578,206 610,194 L612,242 Z" fill="#080808" stroke="#080808" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M533,187 Q543,198 555,192 Q566,202 578,194 Q590,202 601,192 Q611,198 621,187 L614,176 Q596,186 578,184 Q560,186 540,176 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M555,184 L555,192 M578,185 L578,194 M601,184 L601,192" stroke="#080808" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="546.5" cy="143" r="2.2" fill="#FFFFFF"/><ellipse cx="546.5" cy="150.5" rx="3.2" ry="4.6" fill="#FFFFFF" stroke="#080808" stroke-width="1.3"/>
+      <circle cx="609.5" cy="143" r="2.2" fill="#FFFFFF"/><ellipse cx="609.5" cy="150.5" rx="3.2" ry="4.6" fill="#FFFFFF" stroke="#080808" stroke-width="1.3"/>
+      <path d="M551,129 C551,102 605,102 605,129 C605,152 592,164 578,164 C564,164 551,152 551,129 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.6"/>
+      <path d="M545,138 C544,108 560,94 579,95 C598,96 611,109 610,138 L604,135 C602,121 593,114 582,110 C577,108 574,106 572,103 C566,112 557,118 552,130 Z" fill="#080808"/>
+      <path d="M560,121.5 Q566.5,117 572.5,120.5 M583.5,120.5 Q589.5,117 596,121.5" fill="none" stroke="#080808" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="568" cy="131" rx="3.2" ry="4.4" fill="#080808"/>
+      <ellipse cx="588" cy="131" rx="3.2" ry="4.4" fill="#080808"/>
+      <path d="M565,128.5 L561,126 M591,128.5 L595,126" stroke="#080808" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M578,132 L577.2,138.5 Q577.2,140.5 580.2,140" fill="none" stroke="#080808" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M567.5,145.5 Q578,148 588.5,145.5 C586.8,154.8 582.8,156.8 578,156.8 C573.2,156.8 569.2,154.8 567.5,145.5 Z" fill="#FFFFFF" stroke="#080808" stroke-width="2.8" stroke-linejoin="round"/>
     </g>
     <g class="c7-judge" style="animation-delay:0.24s">
-      <path d="M698,240 C700,184 724,164 758,164 C792,164 816,184 818,240 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-      <polygon points="742,172 758,214 774,172" fill="#FFD200"/>
-      <circle cx="758" cy="134" r="28" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
+      <!-- Judge 4: Male — Natural sculpted side parting, big toothy grin, seamless ears, tuxedo & bow tie -->
+      <path d="M696,242 L702,187 C706,170 725,164 758,164 C780,164 792,168 800,181 L809,148 L826,148 L824,194 C823,206 812,211 798,209 L798,242 Z" fill="#080808"/>
+      <line x1="810" y1="157" x2="824" y2="157" stroke="#FFFFFF" stroke-width="3.2"/>
+      <path d="M739,164 L758,213 L777,164 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M748,152 L748,167 L758,173 L768,167 L768,152 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="741,164 748,164 756,173 743,178" fill="#FFFFFF" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+      <polygon points="775,164 768,164 760,173 773,178" fill="#FFFFFF" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M744,173 L758,179 L744,186 Z M772,173 L758,179 L772,186 Z" fill="#080808" stroke="#080808" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="755" y="176" width="6" height="6.5" rx="2" fill="#080808"/>
+      <path d="M731,119 C731,95 785,95 785,119 L785,124 C792,123 795,130 793,137 C792,142 787,144 783,142 C781,155 771,163 758,163 C745,163 735,155 733,142 C729,144 724,142 723,137 C721,130 724,123 731,124 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M727,130 Q730,133 728,137 M789,130 Q786,133 788,137" fill="none" stroke="#080808" stroke-width="2" stroke-linecap="round"/>
+      <path d="M730,127 C727,113 728,97 737,91 C740,89 744,90 745,95 C749,88 761,84 773,88 C784,91 789,102 788,116 L786,127 L781,127 L780,111 C776,103 761,101 747,106 L745,99 L741,107 C737,110 735,114 734,120 L734,127 Z" fill="#080808"/>
+      <path d="M740,117.5 Q746,113.5 752,117 M764,117 Q770,113.5 776,117.5" fill="none" stroke="#080808" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="747.5" cy="127.5" rx="3.2" ry="4.5" fill="#080808"/>
+      <ellipse cx="768.5" cy="127.5" rx="3.2" ry="4.5" fill="#080808"/>
+      <path d="M757.5,126.5 L756.5,136 Q756.5,138.5 760.5,138" fill="none" stroke="#080808" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M742.5,142.5 Q758,146 773.5,142.5 C771.5,155 765.5,157.8 758,157.8 C750.5,157.8 744.5,155 742.5,142.5 Z" fill="#FFFFFF" stroke="#080808" stroke-width="3" stroke-linejoin="round"/>
     </g>
-    <g class="c7-paddle" style="animation-delay:0s;transform-box:view-box;transform-origin:256px 134px">
-      <rect x="250" y="110" width="12" height="58" rx="5" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
+    <g class="c7-paddle" style="animation-delay:0s;transform-box:view-box;transform-origin:256px 154px">
+      <rect x="251" y="110" width="10" height="58" rx="4" fill="#080808" stroke="#FFFFFF" stroke-width="2.8"/>
       <circle cx="256" cy="76" r="42" fill="#FFFFFF" stroke="#080808" stroke-width="6"/>
       <circle cx="256" cy="76" r="33" fill="none" stroke="#FFD200" stroke-width="6"/>
       <path d="M240,58 L272,58 L272,67 L253,96 L241,96 L260,68 L240,68 Z" fill="#080808"/>
+      <rect x="247" y="140" width="19" height="22" rx="8" fill="#FFFFFF" stroke="#080808" stroke-width="3.4"/>
+      <ellipse cx="247" cy="149" rx="5.5" ry="4" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>
+      <path d="M253,146 L264,146 M253,151.5 L264,151.5 M253,157 L263,157" stroke="#080808" stroke-width="2.3" stroke-linecap="round"/>
     </g>
-    <g class="c7-paddle" style="animation-delay:-0.13s;transform-box:view-box;transform-origin:438px 128px">
-      <rect x="432" y="104" width="12" height="58" rx="5" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
+    <g class="c7-paddle" style="animation-delay:-0.13s;transform-box:view-box;transform-origin:438px 148px">
+      <rect x="433" y="104" width="10" height="58" rx="4" fill="#080808" stroke="#FFFFFF" stroke-width="2.8"/>
       <circle cx="438" cy="70" r="42" fill="#FFFFFF" stroke="#080808" stroke-width="6"/>
       <circle cx="438" cy="70" r="33" fill="none" stroke="#FFD200" stroke-width="6"/>
       <path d="M422,52 L454,52 L454,61 L435,90 L423,90 L442,62 L422,62 Z" fill="#080808"/>
+      <rect x="429" y="134" width="19" height="22" rx="8" fill="#FFFFFF" stroke="#080808" stroke-width="3.4"/>
+      <ellipse cx="429" cy="143" rx="5.5" ry="4" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>
+      <path d="M435,140 L446,140 M435,145.5 L446,145.5 M435,151 L445,151" stroke="#080808" stroke-width="2.3" stroke-linecap="round"/>
     </g>
-    <g class="c7-paddle" style="animation-delay:-0.26s;transform-box:view-box;transform-origin:636px 128px">
-      <rect x="630" y="104" width="12" height="58" rx="5" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
-      <circle cx="636" cy="70" r="42" fill="#FFFFFF" stroke="#080808" stroke-width="6"/>
-      <circle cx="636" cy="70" r="33" fill="none" stroke="#FFD200" stroke-width="6"/>
-      <path d="M620,52 L652,52 L652,61 L633,90 L621,90 L640,62 L620,62 Z" fill="#080808"/>
+    <g class="c7-paddle" style="animation-delay:-0.26s;transform-box:view-box;transform-origin:636px 144px">
+      <rect x="631" y="100" width="10" height="58" rx="4" fill="#080808" stroke="#FFFFFF" stroke-width="2.8"/>
+      <circle cx="636" cy="68" r="42" fill="#FFFFFF" stroke="#080808" stroke-width="6"/>
+      <circle cx="636" cy="68" r="33" fill="none" stroke="#FFD200" stroke-width="6"/>
+      <path d="M620,50 L652,50 L652,59 L633,88 L621,88 L640,60 L620,60 Z" fill="#080808"/>
+      <rect x="627" y="130" width="19" height="22" rx="8" fill="#FFFFFF" stroke="#080808" stroke-width="3.4"/>
+      <ellipse cx="627" cy="139" rx="5.5" ry="4" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>
+      <path d="M633,136 L644,136 M633,141.5 L644,141.5 M633,147 L643,147" stroke="#080808" stroke-width="2.3" stroke-linecap="round"/>
     </g>
-    <g class="c7-paddle" style="animation-delay:-0.39s;transform-box:view-box;transform-origin:818px 134px">
-      <rect x="812" y="110" width="12" height="58" rx="5" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
-      <circle cx="818" cy="76" r="42" fill="#FFFFFF" stroke="#080808" stroke-width="6"/>
-      <circle cx="818" cy="76" r="33" fill="none" stroke="#FFD200" stroke-width="6"/>
-      <path d="M802,58 L834,58 L834,67 L815,96 L803,96 L822,68 L802,68 Z" fill="#080808"/>
+    <g class="c7-paddle" style="animation-delay:-0.39s;transform-box:view-box;transform-origin:818px 148px">
+      <rect x="813" y="104" width="10" height="58" rx="4" fill="#080808" stroke="#FFFFFF" stroke-width="2.8"/>
+      <circle cx="818" cy="70" r="42" fill="#FFFFFF" stroke="#080808" stroke-width="6"/>
+      <circle cx="818" cy="70" r="33" fill="none" stroke="#FFD200" stroke-width="6"/>
+      <path d="M802,52 L834,52 L834,61 L815,90 L803,90 L822,62 L802,62 Z" fill="#080808"/>
+      <rect x="809" y="134" width="19" height="22" rx="8" fill="#FFFFFF" stroke="#080808" stroke-width="3.4"/>
+      <ellipse cx="809" cy="143" rx="5.5" ry="4" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>
+      <path d="M815,140 L826,140 M815,145.5 L826,145.5 M815,151 L825,151" stroke="#080808" stroke-width="2.3" stroke-linecap="round"/>
     </g>` +
-    sparkle4({ cx: 135, cy: 60, r: 17, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c7-star', style: 'transform-box:fill-box;transform-origin:center' }) +
-    sparkle4({ cx: 538, cy: 38, r: 19, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c7-star', style: 'animation-delay:-0.25s;transform-box:fill-box;transform-origin:center' }) +
-    sparkle4({ cx: 882, cy: 62, r: 16, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c7-star', style: 'animation-delay:-0.4s;transform-box:fill-box;transform-origin:center' }) +
+    atomicStar({ cx: 135, cy: 60, r: 19, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c7-star', style: 'transform-box:fill-box;transform-origin:center' }) +
+    atomicStar({ cx: 538, cy: 38, r: 21, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c7-star', style: 'animation-delay:-0.25s;transform-box:fill-box;transform-origin:center' }) +
+    atomicStar({ cx: 882, cy: 62, r: 18, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c7-star', style: 'animation-delay:-0.4s;transform-box:fill-box;transform-origin:center' }) +
+    vintageNote({ x: 342, y: 42, scale: 0.78, cls: 'c7-star', style: 'animation-delay:-0.15s;transform-box:view-box;transform-origin:342px 42px' }) +
+    vintageNote({ x: 722, y: 42, scale: 0.78, cls: 'c7-star', style: 'animation-delay:-0.35s;transform-box:view-box;transform-origin:722px 42px' }) +
     `<rect x="-420" y="230" width="1800" height="82" fill="#080808" stroke="#FFFFFF" stroke-width="5"/>
     <rect x="-420" y="244" width="1800" height="10" fill="#FFD200"/>
     <circle cx="150" cy="264" r="5" class="c7-bulb-a" fill="#FFFFFF"/><circle cx="240" cy="264" r="5" class="c7-bulb-b" fill="#FFD200"/>
@@ -487,7 +716,7 @@ window.BingoApp = window.BingoApp || {};
     `<ellipse cx="494" cy="238" rx="166" ry="42" fill="url(#c8-ht)"/>
     <ellipse cx="480" cy="226" rx="164" ry="42" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14"/>
     <ellipse cx="480" cy="226" rx="164" ry="42" fill="#FFFFFF" stroke="#080808" stroke-width="6"/>
-    <ellipse cx="480" cy="222" rx="120" ry="24" fill="#D5DBE5" stroke="#080808" stroke-width="4"/>
+    <ellipse cx="480" cy="222" rx="120" ry="24" fill="url(#c8-ht)" stroke="#080808" stroke-width="4"/>
     <g class="c8-wobble" style="transform-box:view-box;transform-origin:480px 218px">
       <path d="M374,214 C372,160 398,104 434,98 L526,98 C562,104 588,160 586,214 Q568,226 550,214 Q532,226 514,214 Q496,226 480,214 Q464,226 446,214 Q428,226 410,214 Q392,226 374,214 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"/>
       <path d="M374,214 C372,160 398,104 434,98 L526,98 C562,104 588,160 586,214 Q568,226 550,214 Q532,226 514,214 Q496,226 480,214 Q464,226 446,214 Q428,226 410,214 Q392,226 374,214 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
@@ -554,8 +783,10 @@ window.BingoApp = window.BingoApp || {};
       <g clip-path="url(#c9-lens-l)"><rect x="444" y="100" width="9" height="34" class="c9-glint" fill="#FFFFFF" opacity="0.6" transform="rotate(22 458 116)"/></g>
       <g clip-path="url(#c9-lens-r)"><rect x="488" y="100" width="9" height="34" class="c9-glint" fill="#FFFFFF" opacity="0.6" transform="rotate(22 502 116)"/></g>
       <line x1="472" y1="116" x2="488" y2="116" stroke="#080808" stroke-width="4.5"/>
-      <circle cx="458" cy="116" r="4.5" fill="#080808"/><circle cx="502" cy="116" r="4.5" fill="#080808"/>
-      <path d="M462,142 Q480,156 498,142" fill="none" stroke="#080808" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="458" cy="116" r="5" fill="#080808"/><circle cx="502" cy="116" r="5" fill="#080808"/>
+      <path d="M442,96 Q456,88 470,97 M490,97 Q504,88 518,96" fill="none" stroke="#080808" stroke-width="5" stroke-linecap="round"/>
+      <path d="M452,140 C460,130 474,132 480,140 C486,132 500,130 508,140 C500,148 486,144 480,140 C474,144 460,148 452,140 Z" fill="#080808"/>
+      <path d="M466,149 Q480,159 494,149" fill="none" stroke="#080808" stroke-width="4" stroke-linecap="round"/>
       <rect x="424" y="70" width="112" height="14" rx="5" fill="#080808"/>
       <circle cx="516" cy="64" r="24" fill="#FFFFFF" stroke="#080808" stroke-width="5.5"/>
       <circle cx="516" cy="64" r="14" fill="#FFD200" stroke="#080808" stroke-width="3"/>
@@ -600,9 +831,12 @@ window.BingoApp = window.BingoApp || {};
       <polygon points="570,140 580,140 582,170 575,178 568,170" fill="#FFD200"/>
       <circle cx="575" cy="96" r="31" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10"/>
       <circle cx="575" cy="96" r="31" fill="#FFFFFF" stroke="#080808" stroke-width="5.5"/>
-      <path d="M544,92 C542,60 584,52 606,72 C614,80 604,92 592,86 C576,78 556,82 544,92 Z" fill="#080808"/>
-      <circle cx="562" cy="96" r="4.5" fill="#080808"/><circle cx="588" cy="96" r="4.5" fill="#080808"/>
-      <ellipse cx="575" cy="114" rx="8" ry="10" fill="#080808"/>
+      <path d="M542,90 C540,56 584,48 608,68 C618,76 606,90 594,84 C578,76 554,80 542,90 Z" fill="#080808"/>
+      <path d="M548,79 Q560,72 570,80 M580,80 Q592,72 602,79" fill="none" stroke="#080808" stroke-width="4" stroke-linecap="round"/>` +
+      pieEye({ cx: 561, cy: 95, r: 5.5, dir: 'right' }) +
+      pieEye({ cx: 589, cy: 95, r: 5.5, dir: 'left' }) +
+      `<path d="M562,108 Q575,103 588,108 C588,122 562,122 562,108 Z" fill="#080808"/>
+      <rect x="567" y="109" width="16" height="4" fill="#FFFFFF"/>
       <circle cx="516" cy="162" r="11" fill="#FFFFFF" stroke="#080808" stroke-width="4.5"/>` +
       sweatDrop({ x: 618, y: 66, scale: 0.9, cls: 'c10-sweat', style: 'transform-box:view-box;transform-origin:618px 66px' }) +
     `</g>
@@ -725,8 +959,8 @@ window.BingoApp = window.BingoApp || {};
     <path d="M380,114 Q366,88 384,62 Q400,38 384,18" class="c12-steam" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" style="transform-box:fill-box;transform-origin:center"/>
     <path d="M480,110 Q466,82 484,56 Q500,32 484,14" class="c12-steam" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" style="transform-box:fill-box;transform-origin:center"/>
     <path d="M580,114 Q594,88 576,62 Q560,38 576,18" class="c12-steam" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" style="transform-box:fill-box;transform-origin:center"/>` +
-    sparkle4({ cx: 252, cy: 96, r: 20, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c12-sparkle', style: 'transform-box:fill-box;transform-origin:center' }) +
-    sparkle4({ cx: 708, cy: 96, r: 20, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c12-sparkle', style: 'animation-delay:0.75s;transform-box:fill-box;transform-origin:center' })
+    atomicStar({ cx: 252, cy: 96, r: 22, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c12-sparkle', style: 'transform-box:fill-box;transform-origin:center' }) +
+    atomicStar({ cx: 708, cy: 96, r: 22, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3, cls: 'c12-sparkle', style: 'animation-delay:0.75s;transform-box:fill-box;transform-origin:center' })
     ),
 
     13: buildSvg(`
@@ -755,7 +989,7 @@ window.BingoApp = window.BingoApp || {};
       <path d="M518,178 L576,170 L584,190 L526,204 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
       <path d="M506,102 L514,48 L548,78 L582,78 L616,48 L624,102 C632,138 606,166 565,166 C524,166 498,138 506,102 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round"/>
       <path d="M380,190 L388,140 L378,120 L402,110 L404,86 L428,92 L442,72 L462,88 L484,74 L496,96 L532,148 L544,248 L516,248 L504,186 C476,170 434,172 414,192 L404,248 L376,248 Z" fill="#080808"/>
-      <path d="M486,96 L532,148 L544,248 L516,248 L504,186 L478,162 Z" fill="#23252E"/>
+      <path d="M486,96 L532,148 L544,248 L516,248 L504,186 L478,162 Z" fill="url(#c13-ht)"/>
       <path d="M518,178 L576,170 L584,190 L526,204 Z" fill="#080808"/>
       <path d="M506,102 L514,48 L548,78 L582,78 L616,48 L624,102 C632,138 606,166 565,166 C524,166 498,138 506,102 Z" fill="#080808"/>
       <ellipse cx="542" cy="112" rx="12.5" ry="9.5" fill="#FFD200" stroke="#FFFFFF" stroke-width="2.5"/>
@@ -807,9 +1041,9 @@ window.BingoApp = window.BingoApp || {};
       <path d="M344,82 C346,66 362,58 378,60" fill="none" stroke="#FFD200" stroke-width="5" stroke-linecap="round"/>
       <path d="M426,100 C454,92 482,96 486,110 C488,120 454,134 422,126 C416,124 418,104 426,100 Z" fill="#FFD200" stroke="#080808" stroke-width="5.5" stroke-linejoin="round"/>
       <path d="M426,116 Q456,122 482,110" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="444" cy="106" r="2.5" fill="#080808"/>
-      <circle cx="404" cy="84" r="11.5" fill="#080808"/><circle cx="407" cy="80" r="4" fill="#FFFFFF"/><circle cx="400" cy="88" r="2" fill="#FFFFFF"/>
-      <ellipse cx="394" cy="104" rx="9" ry="5" fill="#FFD200" stroke="#080808" stroke-width="1.8"/>
+      <circle cx="444" cy="106" r="2.5" fill="#080808"/>` +
+      pieEye({ cx: 404, cy: 84, r: 10, dir: 'right' }) +
+      `<ellipse cx="394" cy="104" rx="9" ry="5" fill="#FFD200" stroke="#080808" stroke-width="1.8"/>
       <path d="M304,158 C330,142 366,152 362,176 C358,192 334,196 322,188 C312,196 294,186 304,158 Z" class="c22-wing-a" fill="#FFD200" stroke="#080808" stroke-width="5" stroke-linejoin="round" style="transform-box:view-box;transform-origin:332px 168px"/>
       <path d="M318,168 Q336,164 348,174" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round"/>
       <circle cx="218" cy="124" r="10" fill="#FFFFFF" stroke="#080808" stroke-width="4"/>
@@ -823,9 +1057,9 @@ window.BingoApp = window.BingoApp || {};
       <rect x="626" y="48" width="66" height="10" rx="4" fill="#080808"/>
       <path d="M706,100 C734,92 762,96 766,110 C768,120 734,134 702,126 C696,124 698,104 706,100 Z" fill="#FFD200" stroke="#080808" stroke-width="5.5" stroke-linejoin="round"/>
       <path d="M706,116 Q736,122 762,110" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="724" cy="106" r="2.5" fill="#080808"/>
-      <circle cx="684" cy="84" r="11.5" fill="#080808"/><circle cx="687" cy="80" r="4" fill="#FFFFFF"/><circle cx="680" cy="88" r="2" fill="#FFFFFF"/>
-      <ellipse cx="674" cy="104" rx="9" ry="5" fill="#FFD200" stroke="#080808" stroke-width="1.8"/>
+      <circle cx="724" cy="106" r="2.5" fill="#080808"/>` +
+      pieEye({ cx: 684, cy: 84, r: 10, dir: 'right' }) +
+      `<ellipse cx="674" cy="104" rx="9" ry="5" fill="#FFD200" stroke="#080808" stroke-width="1.8"/>
       <path d="M584,158 C610,142 646,152 642,176 C638,192 614,196 602,188 C592,196 574,186 584,158 Z" class="c22-wing-b" fill="#FFD200" stroke="#080808" stroke-width="5" stroke-linejoin="round" style="transform-box:view-box;transform-origin:612px 168px"/>
       <path d="M598,168 Q616,164 628,174" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round"/>
       <circle cx="498" cy="124" r="10" fill="#FFFFFF" stroke="#080808" stroke-width="4"/>
@@ -878,88 +1112,204 @@ window.BingoApp = window.BingoApp || {};
       <path d="M632,226 C632,218 642,218 642,224 C642,218 652,218 652,226 C652,234 642,240 642,240 C642,240 632,234 632,226 Z" fill="#FFD200" stroke="#080808" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="M716,224 C716,216 726,216 726,222 C726,216 736,216 736,224 C736,232 726,238 726,238 C726,238 716,232 716,224 Z" fill="#FFD200" stroke="#080808" stroke-width="2.5" stroke-linejoin="round"/>
     </g>` +
-    comicCloud({ cx: 215, cy: 236, scale: 0.48, cls: 'c30-puff', style: 'transform-box:view-box;transform-origin:215px 236px' }) +
-    comicCloud({ cx: 525, cy: 236, scale: 0.48, cls: 'c30-puff', style: 'animation-delay:0.34s;transform-box:view-box;transform-origin:525px 236px' }) +
-    comicCloud({ cx: 745, cy: 236, scale: 0.48, cls: 'c30-puff', style: 'animation-delay:0.68s;transform-box:view-box;transform-origin:745px 236px' })
+    dustPuff({ cx: 215, cy: 236, scale: 0.56, cls: 'c30-puff', style: 'transform-box:view-box;transform-origin:215px 236px' }) +
+    dustPuff({ cx: 525, cy: 236, scale: 0.56, cls: 'c30-puff', style: 'animation-delay:0.34s;transform-box:view-box;transform-origin:525px 236px' }) +
+    dustPuff({ cx: 745, cy: 236, scale: 0.56, cls: 'c30-puff', style: 'animation-delay:0.68s;transform-box:view-box;transform-origin:745px 236px' })
     ),
 
     33: buildSvg(`
-      @keyframes c33-koala-a{0%{transform:translateY(-4px) rotate(-2deg)} 100%{transform:translateY(5px) rotate(2deg)}}
-      .c33-koala-a{animation:c33-koala-a 0.65s ease-in-out infinite alternate}
-      @keyframes c33-koala-b{0%{transform:translateY(-4px) rotate(-2deg)} 100%{transform:translateY(5px) rotate(2deg)}}
-      .c33-koala-b{animation:c33-koala-b 0.65s ease-in-out -0.32s infinite alternate}
-      @keyframes c33-leaf{0%{transform:rotate(-6deg)} 100%{transform:rotate(7deg)}}
-      .c33-leaf{animation:c33-leaf 0.9s ease-in-out infinite alternate}
-    `, '', `
-    <path d="M252,104 Q212,84 188,52" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-    <path d="M252,104 Q212,84 188,52" fill="none" stroke="#080808" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M188,52 C170,44 158,58 168,72 C180,78 192,66 188,52 Z M214,76 C196,78 190,94 202,102 C216,102 222,86 214,76 Z" class="c33-leaf" fill="#FFFFFF" stroke="#080808" stroke-width="4" stroke-linejoin="round" style="transform-box:view-box;transform-origin:202px 76px"/>
-    <rect x="250" y="-20" width="30" height="340" rx="5" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-    <path d="M260,22 L260,72 M270,118 L270,178 M260,214 L260,270" fill="none" stroke="#FFD200" stroke-width="3.5" stroke-linecap="round"/>
-    <g class="c33-koala-a" style="transform-box:view-box;transform-origin:280px 150px">
-      <path d="M296,144 C282,130 282,88 304,66 C326,44 372,46 388,76 C406,102 388,136 358,144 C392,154 410,192 394,226 C376,256 322,258 296,236 L254,230 C246,228 246,214 256,214 L292,214 C296,188 294,164 296,144 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
-      <path d="M296,144 C282,130 282,88 304,66 C326,44 372,46 388,76 C406,102 388,136 358,144 C392,154 410,192 394,226 C376,256 322,258 296,236 L254,230 C246,228 246,214 256,214 L292,214 C296,188 294,164 296,144 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="382" cy="78" r="22" fill="#080808" stroke="#FFFFFF" stroke-width="5"/><circle cx="382" cy="78" r="10" fill="#FFFFFF"/>
-      <path d="M300,126 L254,122 C244,122 244,138 254,140 L298,144 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
-      <ellipse cx="302" cy="96" rx="8.5" ry="13" fill="#FFFFFF"/><ellipse cx="302" cy="96" rx="5.5" ry="9.5" fill="#080808"/>
-      <circle cx="322" cy="82" r="7.5" fill="#FFFFFF"/><circle cx="320" cy="82" r="3.5" fill="#080808"/>
-      <path d="M316,162 C332,168 340,194 322,212" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
-      <circle cx="258" cy="130" r="3.5" fill="#FFD200"/><circle cx="258" cy="222" r="3.5" fill="#FFD200"/>
-    </g>
-    <path d="M576,58 Q614,38 648,26" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-    <path d="M576,58 Q614,38 648,26" fill="none" stroke="#080808" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M648,26 C656,8 674,10 676,24 C670,36 656,36 648,26 Z M616,44 C610,26 626,16 638,26 C636,40 624,48 616,44 Z" class="c33-leaf" fill="#FFFFFF" stroke="#080808" stroke-width="4" stroke-linejoin="round" style="transform-box:view-box;transform-origin:638px 32px"/>
-    <rect x="548" y="-20" width="30" height="340" rx="5" fill="#080808" stroke="#FFFFFF" stroke-width="5.5"/>
-    <path d="M558,22 L558,72 M568,118 L568,178 M558,214 L558,270" fill="none" stroke="#FFD200" stroke-width="3.5" stroke-linecap="round"/>
-    <g class="c33-koala-b" style="transform-box:view-box;transform-origin:580px 150px">
-      <path d="M596,144 C582,130 582,88 604,66 C626,44 672,46 688,76 C706,102 688,136 658,144 C692,154 710,192 694,226 C676,256 622,258 596,236 L554,230 C546,228 546,214 556,214 L592,214 C596,188 594,164 596,144 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
-      <path d="M596,144 C582,130 582,88 604,66 C626,44 672,46 688,76 C706,102 688,136 658,144 C692,154 710,192 694,226 C676,256 622,258 596,236 L554,230 C546,228 546,214 556,214 L592,214 C596,188 594,164 596,144 Z" fill="#080808" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="682" cy="78" r="22" fill="#080808" stroke="#FFFFFF" stroke-width="5"/><circle cx="682" cy="78" r="10" fill="#FFFFFF"/>
-      <path d="M600,126 L554,122 C544,122 544,138 554,140 L598,144 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
-      <ellipse cx="602" cy="96" rx="8.5" ry="13" fill="#FFFFFF"/><ellipse cx="602" cy="96" rx="5.5" ry="9.5" fill="#080808"/>
-      <circle cx="622" cy="82" r="7.5" fill="#FFFFFF"/><circle cx="620" cy="82" r="3.5" fill="#080808"/>
-      <path d="M616,162 C632,168 640,194 622,212" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
-      <circle cx="558" cy="130" r="3.5" fill="#FFD200"/><circle cx="558" cy="222" r="3.5" fill="#FFD200"/>
-    </g>`
+      @keyframes c33-sun{0%{transform:rotate(0deg)} 100%{transform:rotate(22.5deg)}}
+      .c33-sun{animation:c33-sun 3.4s linear infinite}
+      @keyframes c33-koala-a{0%{transform:translateY(-5px) rotate(-2deg) scale(0.98,1.03)} 100%{transform:translateY(6px) rotate(2deg) scale(1.03,0.97)}}
+      .c33-koala-a{animation:c33-koala-a 0.6s ease-in-out infinite alternate}
+      @keyframes c33-koala-b{0%{transform:translateY(-5px) rotate(-2deg) scale(0.98,1.03)} 100%{transform:translateY(6px) rotate(2deg) scale(1.03,0.97)}}
+      .c33-koala-b{animation:c33-koala-b 0.6s -0.3s ease-in-out infinite alternate}
+      @keyframes c33-leaf{0%{transform:rotate(-8deg)} 100%{transform:rotate(9deg)}}
+      .c33-leaf{animation:c33-leaf 0.85s ease-in-out infinite alternate}
+      @keyframes c33-star{0%{opacity:0.3;transform:scale(0.6) rotate(-10deg)} 100%{opacity:1;transform:scale(1.2) rotate(12deg)}}
+      .c33-star{animation:c33-star 0.52s ease-in-out infinite alternate}
+    `,
+    halftonePattern('c33-ht', { spacing: 11, r: 3.1, fill: '#080808', opacity: 0.22, angle: 24 }) +
+    halftonePattern('c33-fur', { spacing: 6, r: 1.9, fill: '#080808', opacity: 0.72, angle: 20 }),
+    `<polygon points="-420,0 160,0 70,300 -420,300" fill="url(#c33-ht)"/>
+    <polygon points="800,0 1380,0 1380,300 890,300" fill="url(#c33-ht)"/>` +
+    sunburstRays({ cx: 480, cy: 150, count: 16, r: 840, color: '#FFFFFF', opacity: 0.22, cls: 'c33-sun', style: 'transform-box:view-box;transform-origin:480px 150px' }) +
+    atomicStar({ cx: 148, cy: 196, r: 16, cls: 'c33-star', style: 'transform-box:fill-box;transform-origin:center' }) +
+    atomicStar({ cx: 794, cy: 96, r: 18, cls: 'c33-star', style: 'animation-delay:-0.26s;transform-box:fill-box;transform-origin:center' }) +
+    koalaThreeUnit({ tx: 274, scale: 0.94, furPat: 'c33-fur', koalaCls: 'c33-koala-a', leafCls: 'c33-leaf', hasTwig: false, wink: false }) +
+    koalaThreeUnit({ tx: 572, scale: 0.94, furPat: 'c33-fur', koalaCls: 'c33-koala-b', leafCls: 'c33-leaf', hasTwig: true, wink: true })
     ),
 
     44: buildSvg(`
-      @keyframes c44-flap-a{0%{transform:rotate(-14deg) skewX(8deg)} 100%{transform:rotate(16deg) skewX(-10deg)}}
-      .c44-flap-a{animation:c44-flap-a 0.38s ease-in-out infinite alternate}
-      @keyframes c44-flap-b{0%{transform:rotate(-16deg) skewX(10deg)} 100%{transform:rotate(14deg) skewX(-8deg)}}
-      .c44-flap-b{animation:c44-flap-b 0.38s ease-in-out infinite alternate-reverse}
-      @keyframes c44-wind{0%{transform:translateX(-180px);opacity:0.25} 50%{opacity:0.95} 100%{transform:translateX(220px);opacity:0.2}}
-      .c44-wind{animation:c44-wind 1s linear infinite}
+      @keyframes c44-sun{0%{transform:rotate(0deg)} 100%{transform:rotate(22.5deg)}}
+      .c44-sun{animation:c44-sun 3.4s linear infinite}
+      @keyframes c44-drop{
+        0%,10%{transform:translateY(0px) scale(1,1)}
+        26%{transform:translateY(60px) scale(1.08,0.93)}
+        38%{transform:translateY(66px) scale(1.11,0.9)}
+        58%{transform:translateY(145px) scale(1.15,0.58)}
+        70%{transform:translateY(135px) scale(1.08,0.66)}
+        82%,100%{transform:translateY(142px) scale(1.12,0.62)}
+      }
+      .c44-drop{animation:c44-drop 2.5s cubic-bezier(0.22,1,0.36,1) 1 both}
+      @keyframes c44-knee-l{
+        0%,40%{transform:translateX(0px) rotate(0deg)}
+        46%{transform:translateX(6px) rotate(2deg)}
+        52%{transform:translateX(-4px) rotate(-1.5deg)}
+        58%{transform:translateX(5px) rotate(1.8deg)}
+        64%{transform:translateX(-3px) rotate(-1.2deg)}
+        70%{transform:translateX(5px) rotate(1.8deg)}
+        76%{transform:translateX(-3px) rotate(-1.2deg)}
+        82%{transform:translateX(4px) rotate(1.5deg)}
+        88%{transform:translateX(-3px) rotate(-1deg)}
+        94%{transform:translateX(4px) rotate(1.2deg)}
+        100%{transform:translateX(0px) rotate(0deg)}
+      }
+      .c44-knee-l{animation:c44-knee-l 2.5s ease-in-out 1 both}
+      @keyframes c44-knee-r{
+        0%,40%{transform:translateX(0px) rotate(0deg)}
+        46%{transform:translateX(-6px) rotate(-2deg)}
+        52%{transform:translateX(4px) rotate(1.5deg)}
+        58%{transform:translateX(-5px) rotate(-1.8deg)}
+        64%{transform:translateX(3px) rotate(1.2deg)}
+        70%{transform:translateX(-5px) rotate(-1.8deg)}
+        76%{transform:translateX(3px) rotate(1.2deg)}
+        82%{transform:translateX(-4px) rotate(-1.5deg)}
+        88%{transform:translateX(3px) rotate(1deg)}
+        94%{transform:translateX(-4px) rotate(-1.2deg)}
+        100%{transform:translateX(0px) rotate(0deg)}
+      }
+      .c44-knee-r{animation:c44-knee-r 2.5s ease-in-out 1 both}
+      @keyframes c44-shiver{0%,42%{opacity:0} 48%,100%{opacity:1}}
+      @keyframes c44-vib{0%{transform:translateX(-2px)} 100%{transform:translateX(2px)}}
+      .c44-shiver{animation:c44-shiver 2.5s linear 1 both}
+      .c44-vib{animation:c44-vib 0.09s ease-in-out infinite alternate}
+      @keyframes c44-pop{0%,6%{opacity:0;transform:translate(0,0) scale(0.3) rotate(0deg)} 14%{opacity:1;transform:translate(18px,-12px) scale(1.2) rotate(45deg)} 34%,100%{opacity:0;transform:translate(58px,-34px) scale(0.7) rotate(160deg)}}
+      .c44-pop{animation:c44-pop 2.5s ease-out 1 both}
+      @keyframes c44-puff{0%,52%{opacity:0;transform:scale(0.25)} 62%{opacity:1;transform:scale(1.15)} 88%,100%{opacity:0;transform:scale(1.45) translateY(-10px)}}
+      .c44-puff{animation:c44-puff 2.5s ease-out 1 both}
+      @keyframes c44-streak{0%,10%{opacity:0;transform:translateY(-20px)} 24%,54%{opacity:0.9;transform:translateY(30px)} 66%,100%{opacity:0;transform:translateY(70px)}}
+      .c44-streak{animation:c44-streak 2.5s ease-out 1 both}
     `,
-    halftonePattern('c44-ht-w', { spacing: 11, r: 2.8, fill: '#FFFFFF', opacity: 0.36, angle: 18 }) +
-    halftonePattern('c44-ht-d', { spacing: 11, r: 2.8, fill: '#080808', opacity: 0.22, angle: 24 }),
-    comicCloud({ cx: 158, cy: 90, scale: 1.0, fill: 'url(#c44-ht-w)', stroke: '#080808', strokeWidth: 3.5 }) +
-    comicCloud({ cx: 805, cy: 88, scale: 0.95, fill: 'url(#c44-ht-w)', stroke: '#080808', strokeWidth: 3.5 }) +
-    `<g class="c44-wind">
-      <path d="M-260,118 Q-60,102 80,122 T360,118" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
-      <path d="M-120,224 Q140,204 380,228 T760,218" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
-      <path d="M210,162 C240,148 258,162 246,174 C236,184 222,174 230,166" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    halftonePattern('c44-ht', { spacing: 11, r: 3.1, fill: '#080808', opacity: 0.22, angle: 24 }) +
+    halftonePattern('c44-shade', { spacing: 7, r: 2.0, fill: '#080808', opacity: 0.28, angle: 18 }),
+    `<polygon points="-420,0 240,0 140,258 -420,258" fill="url(#c44-ht)"/>
+    <polygon points="720,0 1380,0 1380,258 820,258" fill="url(#c44-ht)"/>` +
+    sunburstRays({ cx: 480, cy: 150, count: 16, r: 840, color: '#FFFFFF', opacity: 0.23, cls: 'c44-sun', style: 'transform-box:view-box;transform-origin:480px 150px' }) +
+    `<!-- Downward comic motion streaks as the Y-fronts drop -->
+    <g class="c44-streak" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+      <line x1="312" y1="36" x2="312" y2="112"/>
+      <line x1="648" y1="36" x2="648" y2="112"/>
+      <line x1="480" y1="24" x2="480" y2="86"/>
     </g>
-    <path d="M-420,42 Q480,88 1380,42" fill="none" stroke="#080808" stroke-width="8"/>
-    <path d="M-420,42 Q480,88 1380,42" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="16 12"/>
-    <g class="c44-flap-a" style="transform-box:view-box;transform-origin:345px 62px">
-      <path d="M266,70 L444,70 C456,120 468,164 462,196 Q432,224 382,204 L364,150 L346,150 L328,204 Q278,224 248,196 C242,164 254,120 266,70 Z" fill="url(#c44-ht-d)"/>
-      <path d="M256,62 L434,62 C446,112 458,156 452,188 Q422,216 372,196 L354,142 L336,142 L318,196 Q268,216 238,188 C232,156 244,112 256,62 Z" fill="#FFFFFF" stroke="#080808" stroke-width="7" stroke-linejoin="round"/>
-      <path d="M398,66 L430,66 L448,186 Q434,200 412,202 Z" fill="url(#c44-ht-d)"/>
-      <path d="M258,78 Q345,86 432,78" fill="none" stroke="#080808" stroke-width="3.5" stroke-dasharray="8 6"/>
-      <circle cx="305" cy="112" r="14" fill="#080808"/><circle cx="384" cy="106" r="14" fill="#080808"/>
-      <circle cx="292" cy="164" r="11" fill="#FFD200" stroke="#080808" stroke-width="4"/><circle cx="396" cy="160" r="11" fill="#FFD200" stroke="#080808" stroke-width="4"/>
-      <rect x="272" y="42" width="16" height="32" rx="4" fill="#080808"/><rect x="402" y="42" width="16" height="32" rx="4" fill="#080808"/>
+
+    <!-- Comic Stage Floor -->
+    <rect x="-420" y="256" width="1800" height="64" fill="#080808" stroke="#FFFFFF" stroke-width="5"/>
+    <ellipse cx="480" cy="262" rx="158" ry="10" fill="#FFFFFF" opacity="0.16"/>
+
+    <!-- LAYER 1: Back interior rim of Y-fronts waistband (passes BEHIND the legs!) -->
+    <g class="c44-drop" style="transform-box:view-box;transform-origin:480px 70px">
+      <ellipse cx="480" cy="28" rx="138" ry="14" fill="#080808" stroke="#080808" stroke-width="4"/>
+      <ellipse cx="412" cy="112" rx="52" ry="10" fill="#080808"/>
+      <ellipse cx="548" cy="112" rx="52" ry="10" fill="#080808"/>
     </g>
-    <g class="c44-flap-b" style="transform-box:view-box;transform-origin:615px 62px">
-      <path d="M536,70 L714,70 C726,120 738,164 732,196 Q702,224 652,204 L634,150 L616,150 L598,204 Q548,224 518,196 C512,164 524,120 536,70 Z" fill="url(#c44-ht-d)"/>
-      <path d="M526,62 L704,62 C716,112 728,156 722,188 Q692,216 642,196 L624,142 L606,142 L588,196 Q538,216 508,188 C502,156 514,112 526,62 Z" fill="#FFFFFF" stroke="#080808" stroke-width="7" stroke-linejoin="round"/>
-      <path d="M668,66 L700,66 L718,186 Q704,200 682,202 Z" fill="url(#c44-ht-d)"/>
-      <path d="M528,78 Q615,86 702,78" fill="none" stroke="#080808" stroke-width="3.5" stroke-dasharray="8 6"/>
-      <circle cx="575" cy="108" r="14" fill="#080808"/><circle cx="654" cy="114" r="14" fill="#080808"/>
-      <circle cx="562" cy="164" r="11" fill="#FFD200" stroke="#080808" stroke-width="4"/><circle cx="666" cy="158" r="11" fill="#FFD200" stroke="#080808" stroke-width="4"/>
-      <rect x="542" y="42" width="16" height="32" rx="4" fill="#080808"/><rect x="672" y="42" width="16" height="32" rx="4" fill="#080808"/>
-    </g>`
+
+    <!-- LAYER 2: Skinny Hairy Legs, Exaggerated KNOBBLY KNEES, Socks & 1950s Shoes -->
+    <!-- Left Leg (knobbly knee bulges inward & outward!) -->
+    <g class="c44-knee-l" style="transform-box:view-box;transform-origin:416px 248px">
+      <!-- White comic halo -->
+      <path d="M396,12 L434,12 L442,114 C460,117 468,131 456,140 C470,148 460,164 438,166 L430,236 L400,236 L406,164 C388,158 386,142 396,134 C388,125 394,114 406,112 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+      <!-- Skinny leg + huge double-bumped knobbly knee -->
+      <path d="M396,12 L434,12 L442,114 C460,117 468,131 456,140 C470,148 460,164 438,166 L430,236 L400,236 L406,164 C388,158 386,142 396,134 C388,125 394,114 406,112 Z" fill="#FFFFFF" stroke="#080808" stroke-width="4.8" stroke-linejoin="round"/>
+      <!-- Halftone outer leg shading -->
+      <path d="M398,16 L412,16 L416,114 C402,118 398,152 414,164 L410,232 L402,232 L407,164 C390,158 388,124 406,112 Z" fill="url(#c44-shade)"/>
+      <!-- Knobbly kneecap bumps, dimples & bony highlights -->
+      <path d="M434,125 C447,124 452,134 441,139 M435,144 C449,144 451,155 438,158" fill="none" stroke="#080808" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M404,132 Q397,139 405,147" fill="none" stroke="#080808" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="422" cy="138" r="2.2" fill="#080808"/>
+      <!-- Funny curly shin hairs -->
+      <path d="M399,180 Q391,178 394,184 M398,198 Q390,196 393,202 M433,188 Q441,186 438,192" fill="none" stroke="#080808" stroke-width="2" stroke-linecap="round"/>
+      <!-- Droopy ankle sock -->
+      <path d="M397,224 Q415,230 433,224 L434,244 L396,244 Z" fill="#FFFFFF" stroke="#080808" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M397,231 Q415,236 433,231" fill="none" stroke="#FFD200" stroke-width="5"/>
+      <!-- Clunky 1950s black brogue shoe (pigeon-toed slightly inward!) -->
+      <path d="M392,242 L434,242 C448,242 458,250 456,260 L388,260 C386,252 388,245 392,242 Z" fill="#080808" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M402,248 Q418,245 432,250" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right Leg (knobbly knee bulges inward & outward!) -->
+    <g class="c44-knee-r" style="transform-box:view-box;transform-origin:544px 248px">
+      <!-- White comic halo -->
+      <path d="M526,12 L564,12 L554,112 C566,114 572,125 564,134 C574,142 572,158 554,164 L560,236 L530,236 L522,166 C500,164 490,148 504,140 C492,131 500,117 518,114 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+      <!-- Skinny leg + huge double-bumped knobbly knee -->
+      <path d="M526,12 L564,12 L554,112 C566,114 572,125 564,134 C574,142 572,158 554,164 L560,236 L530,236 L522,166 C500,164 490,148 504,140 C492,131 500,117 518,114 Z" fill="#FFFFFF" stroke="#080808" stroke-width="4.8" stroke-linejoin="round"/>
+      <!-- Halftone outer leg shading -->
+      <path d="M548,16 L562,16 L553,112 C568,122 570,156 553,164 L558,232 L550,232 L545,164 C560,152 558,118 544,114 Z" fill="url(#c44-shade)"/>
+      <!-- Knobbly kneecap bumps, dimples & bony highlights -->
+      <path d="M526,125 C513,124 508,134 519,139 M525,144 C511,144 509,155 522,158" fill="none" stroke="#080808" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M556,132 Q563,139 555,147" fill="none" stroke="#080808" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="538" cy="138" r="2.2" fill="#080808"/>
+      <!-- Funny curly shin hairs -->
+      <path d="M561,180 Q569,178 566,184 M562,198 Q570,196 567,202 M527,188 Q519,186 522,192" fill="none" stroke="#080808" stroke-width="2" stroke-linecap="round"/>
+      <!-- Droopy ankle sock -->
+      <path d="M527,224 Q545,230 563,224 L564,244 L526,244 Z" fill="#FFFFFF" stroke="#080808" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M527,231 Q545,236 563,231" fill="none" stroke="#FFD200" stroke-width="5"/>
+      <!-- Clunky 1950s black brogue shoe (pigeon-toed slightly inward!) -->
+      <path d="M526,242 L568,242 C572,245 574,252 572,260 L504,260 C502,250 512,242 526,242 Z" fill="#080808" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M558,248 Q542,245 528,250" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Shiver / Knocking-Knee Comic Vibration Lines & Sweat Drop once exposed! -->
+    <g class="c44-shiver">
+      <g class="c44-vib" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round">
+        <path d="M374,122 Q364,139 374,156"/>
+        <path d="M363,127 Q355,139 363,151"/>
+        <path d="M586,122 Q596,139 586,156"/>
+        <path d="M597,127 Q605,139 597,151"/>
+        <path d="M475,130 L485,136 M485,144 L475,150"/>
+      </g>` +
+      sweatDrop({ x: 350, y: 98, scale: 0.82 }) +
+      atomicStar({ cx: 612, cy: 102, r: 16, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 3 }) +
+    `</g>
+
+    <!-- LAYER 3: Front of the BIG Y-FRONTS dropping down over the knees to the ankles! -->
+    <g class="c44-drop" style="transform-box:view-box;transform-origin:480px 70px">
+      <!-- Crisp white sticker halo -->
+      <path d="M342,22 Q480,34 618,22 C636,56 638,90 616,114 Q572,102 522,124 L438,124 Q388,102 344,114 C322,90 324,56 342,22 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+      <!-- Main oversized baggy white Y-fronts body -->
+      <path d="M342,22 Q480,34 618,22 C636,56 638,90 616,114 Q572,102 522,124 L438,124 Q388,102 344,114 C322,90 324,56 342,22 Z" fill="#FFFFFF" stroke="#080808" stroke-width="5.5" stroke-linejoin="round"/>
+      <!-- Ben-Day halftone baggy side folds & pouch depth -->
+      <path d="M568,26 L616,23 C634,56 635,88 615,112 Q592,106 566,111 C580,86 578,54 568,26 Z" fill="url(#c44-shade)"/>
+      <path d="M440,94 Q480,114 520,94 L518,122 L442,122 Z" fill="url(#c44-shade)"/>
+
+      <!-- Ribbed leg-opening trim bands -->
+      <path d="M344,114 Q388,102 438,124 L444,114 Q390,90 338,104 Z" fill="#FFD200" stroke="#080808" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M616,114 Q572,102 522,124 L516,114 Q570,90 622,104 Z" fill="#FFD200" stroke="#080808" stroke-width="3.2" stroke-linejoin="round"/>
+
+      <!-- SIGNATURE BOLD INVERTED-'Y' FRONT SEAM TAPE (unmistakable Y-fronts!) -->
+      <path d="M473,41 L487,41 L487,77 L532,116 L520,123 L480,88 L440,123 L428,116 L473,77 Z" fill="#FFD200" stroke="#080808" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- Classic double-stitch dashed seam detail along the Y -->
+      <path d="M480,44 L480,81 M480,81 L436,118 M480,81 L524,118" fill="none" stroke="#080808" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+
+      <!-- Thick elasticated ribbed waistband -->
+      <path d="M342,22 Q480,34 618,22 L622,40 Q480,52 338,40 Z" fill="#FFFFFF" stroke="#080808" stroke-width="4.8" stroke-linejoin="round"/>
+      <path d="M362,25 L360,41 M384,27 L382,43 M406,29 L405,45 M428,30 L427,46 M450,31 L450,47 M510,31 L510,47 M532,30 L533,46 M554,29 L555,45 M576,27 L578,43 M598,25 L600,41" stroke="#080808" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Woven front center waistband label -->
+      <rect x="464" y="31" width="32" height="12" rx="2" fill="#FFD200" stroke="#080808" stroke-width="2.6"/>
+
+      <!-- Baggy comic saggy wrinkle arcs -->
+      <path d="M352,66 Q374,76 392,68 M568,68 Q586,76 608,66" fill="none" stroke="#080808" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Top edge: bottom hem of 1950s shirt/jacket + flying popped button! -->
+    <path d="M330,-14 L630,-14 L622,20 Q550,32 486,16 L480,6 L474,16 Q410,32 338,20 Z" fill="#080808" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
+    <g class="c44-pop" style="transform-box:view-box;transform-origin:480px 22px">
+      <circle cx="480" cy="22" r="9" fill="#FFD200" stroke="#080808" stroke-width="3"/>
+      <circle cx="477" cy="20" r="1.4" fill="#080808"/><circle cx="483" cy="20" r="1.4" fill="#080808"/>
+      <circle cx="477" cy="24" r="1.4" fill="#080808"/><circle cx="483" cy="24" r="1.4" fill="#080808"/>
+    </g>` +
+    dustPuff({ cx: 344, cy: 244, scale: 0.65, cls: 'c44-puff', style: 'transform-box:view-box;transform-origin:344px 244px' }) +
+    dustPuff({ cx: 616, cy: 244, scale: 0.65, cls: 'c44-puff', style: 'transform-box:view-box;transform-origin:616px 244px' })
     ),
 
     50: buildSvg(`
@@ -1004,28 +1354,36 @@ window.BingoApp = window.BingoApp || {};
       <path d="M560,286 C564,218 594,200 640,200 C686,200 716,218 720,286 Z" fill="#080808"/>
       <path d="M584,116 C544,102 526,68 544,42 C554,66 574,82 598,90 Z M696,116 C736,102 754,68 736,42 C726,66 706,82 682,90 Z" fill="#FFFFFF" stroke="#080808" stroke-width="5" stroke-linejoin="round"/>
       <path d="M590,104 C590,74 690,74 690,104 L696,162 C696,192 584,192 584,162 Z" fill="#080808"/>
-      <path d="M648,84 C674,86 688,96 690,106 L696,162 C696,178 674,186 654,188 L652,102 Z" fill="#23252E"/>
-      <path d="M602,110 L624,118 M678,110 L656,118" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="614" cy="128" r="10.5" fill="#FFFFFF"/><circle cx="666" cy="128" r="10.5" fill="#FFFFFF"/>
-      <circle cx="614" cy="128" r="4.5" fill="#080808"/><circle cx="666" cy="128" r="4.5" fill="#080808"/>
-      <ellipse cx="640" cy="176" rx="46" ry="30" fill="#FFFFFF" stroke="#080808" stroke-width="5"/>
+      <path d="M648,84 C674,86 688,96 690,106 L696,162 C696,178 674,186 654,188 L652,102 Z" fill="url(#c50-ht)"/>
+      <path d="M602,110 L624,118 M678,110 L656,118" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>` +
+      pieEye({ cx: 614, cy: 128, r: 9.5, dir: 'right' }) +
+      pieEye({ cx: 666, cy: 128, r: 9.5, dir: 'left' }) +
+      `<ellipse cx="640" cy="176" rx="46" ry="30" fill="#FFFFFF" stroke="#080808" stroke-width="5"/>
       <ellipse cx="640" cy="192" rx="15" ry="12" fill="#080808"/>
       <circle cx="620" cy="166" r="5.5" fill="#080808"/><circle cx="660" cy="166" r="5.5" fill="#080808"/>
       <circle cx="640" cy="198" r="11" class="c50-ring" fill="none" stroke="#FFD200" stroke-width="4.5" style="transform-box:view-box;transform-origin:640px 189px"/>` +
-      comicCloud({ cx: 590, cy: 174, scale: 0.42, cls: 'c50-snort', style: 'transform-box:view-box;transform-origin:590px 174px' }) +
+      dustPuff({ cx: 588, cy: 174, scale: 0.48, cls: 'c50-snort', style: 'transform-box:view-box;transform-origin:588px 174px' }) +
     `</g>
     <path d="M714,148 Q734,174 714,200 M734,136 Q760,174 734,212 M754,124 Q786,174 754,224" class="c50-moo" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" style="transform-box:view-box;transform-origin:725px 174px"/>`
     ),
 
     55: buildSvg(`
+      @keyframes c55-sun{0%{transform:rotate(0deg)} 100%{transform:rotate(22.5deg)}}
+      .c55-sun{animation:c55-sun 3.6s linear infinite}
       @keyframes c55-sway-a{0%{transform:rotate(-4deg) translateY(3px)} 100%{transform:rotate(4deg) translateY(-4px)}}
       .c55-sway-a{animation:c55-sway-a 0.55s ease-in-out infinite alternate}
       @keyframes c55-sway-b{0%{transform:rotate(-4deg) translateY(3px)} 100%{transform:rotate(4deg) translateY(-4px)}}
       .c55-sway-b{animation:c55-sway-b 0.55s ease-in-out -0.28s infinite alternate}
       @keyframes c55-tongue{0%{opacity:0.25;transform:scaleX(0.45)} 100%{opacity:1;transform:scaleX(1.12)}}
       .c55-tongue{animation:c55-tongue 0.18s ease-out infinite alternate}
-    `, '', `
-    <circle cx="480" cy="42" r="26" fill="#FFFFFF" stroke="#080808" stroke-width="5"/>
+      @keyframes c55-rattle{0%{opacity:0.25;transform:scale(0.65)} 100%{opacity:1;transform:scale(1.15)}}
+      .c55-rattle{animation:c55-rattle 0.16s ease-in-out infinite alternate}
+    `,
+    halftonePattern('c55-ht', { spacing: 11, r: 3.0, fill: '#080808', opacity: 0.22, angle: 24 }),
+    `<polygon points="-420,0 220,0 130,220 -420,220" fill="url(#c55-ht)"/>
+    <polygon points="740,0 1380,0 1380,220 830,220" fill="url(#c55-ht)"/>` +
+    sunburstRays({ cx: 480, cy: 42, count: 16, r: 840, color: '#FFFFFF', opacity: 0.22, cls: 'c55-sun', style: 'transform-box:view-box;transform-origin:480px 42px' }) +
+    `<circle cx="480" cy="42" r="26" fill="#FFFFFF" stroke="#080808" stroke-width="5"/>
     <path d="M480,4 L480,12 M480,72 L480,80 M442,42 L450,42 M510,42 L518,42 M453,15 L459,21 M501,63 L507,69 M507,15 L501,21 M459,63 L453,69" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
     <path d="M-420,214 Q-160,174 120,212 Q440,248 760,206 Q1080,170 1380,214 L1380,340 L-420,340 Z" fill="#FFFFFF" stroke="#080808" stroke-width="5"/>
     <path d="M128,236 L128,120 C128,108 148,108 148,120 L148,236 M128,168 L108,168 C100,168 98,158 98,144 L98,136 C98,128 112,128 112,136 L112,154 L128,154 M148,158 L168,158 C176,158 178,148 178,134 L178,126 C178,118 164,118 164,126 L164,144 L148,144" fill="#080808" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
@@ -1042,9 +1400,9 @@ window.BingoApp = window.BingoApp || {};
       <circle cx="248" cy="220" r="10" fill="#FFFFFF" stroke="#080808" stroke-width="4"/>
       <circle cx="234" cy="214" r="8" fill="#FFD200" stroke="#080808" stroke-width="3.5"/>
       <circle cx="222" cy="208" r="6" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>
-      <path d="M354,56 L402,64 L404,80 L368,88 L354,84 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
-      <circle cx="382" cy="70" r="7" fill="#FFFFFF"/><rect x="381" y="65" width="3" height="10" rx="1.5" fill="#080808"/>
-      <path d="M402,74 L434,74 L448,66 M434,74 L448,82" class="c55-tongue" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:402px 74px"/>
+      <path d="M354,56 L402,64 L404,80 L368,88 L354,84 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>` +
+      pieEye({ cx: 382, cy: 70, r: 5.5, dir: 'right' }) +
+      `<path d="M402,74 L434,74 L448,66 M434,74 L448,82" class="c55-tongue" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:402px 74px"/>
     </g>
     <g class="c55-sway-b" style="transform-box:view-box;transform-origin:638px 228px">
       <path d="M690,74 L596,74 L596,144 C650,130 692,154 692,190 C692,224 638,242 580,222" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1054,10 +1412,12 @@ window.BingoApp = window.BingoApp || {};
       <circle cx="572" cy="220" r="10" fill="#FFFFFF" stroke="#080808" stroke-width="4"/>
       <circle cx="558" cy="214" r="8" fill="#FFD200" stroke="#080808" stroke-width="3.5"/>
       <circle cx="546" cy="208" r="6" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>
-      <path d="M678,56 L726,64 L728,80 L692,88 L678,84 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
-      <circle cx="706" cy="70" r="7" fill="#FFFFFF"/><rect x="705" y="65" width="3" height="10" rx="1.5" fill="#080808"/>
-      <path d="M726,74 L758,74 L772,66 M758,74 L772,82" class="c55-tongue" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:726px 74px"/>
-    </g>`
+      <path d="M678,56 L726,64 L728,80 L692,88 L678,84 Z" fill="#080808" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>` +
+      pieEye({ cx: 706, cy: 70, r: 5.5, dir: 'right' }) +
+      `<path d="M726,74 L758,74 L772,66 M758,74 L772,82" class="c55-tongue" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:726px 74px"/>
+    </g>` +
+    dustPuff({ cx: 214, cy: 186, scale: 0.38, cls: 'c55-rattle', style: 'transform-box:view-box;transform-origin:214px 186px' }) +
+    dustPuff({ cx: 538, cy: 186, scale: 0.38, cls: 'c55-rattle', style: 'animation-delay:-0.08s;transform-box:view-box;transform-origin:538px 186px' })
     ),
 
     53: buildSvg(`
@@ -1223,6 +1583,8 @@ window.BingoApp = window.BingoApp || {};
     ),
 
     66: buildSvg(`
+      @keyframes c66-sun{0%{transform:rotate(0deg)} 100%{transform:rotate(22.5deg)}}
+      .c66-sun{animation:c66-sun 3.6s linear infinite}
       @keyframes c66-prawn{0%{transform:translateY(-3px) rotate(-1.5deg)} 100%{transform:translateY(3px) rotate(1.5deg)}}
       .c66-prawn{animation:c66-prawn 0.65s ease-in-out infinite alternate}
       @keyframes c66-claw{0%{transform:translateY(0px) rotate(0deg)} 8%{transform:translateY(-10px) rotate(6deg)} 14%{transform:translateY(6px) rotate(-8deg)} 20%{transform:translateY(-9px) rotate(6deg)} 27%{transform:translateY(6px) rotate(-8deg)} 35%{transform:translateY(0px) rotate(0deg)} 56%{transform:translateY(0px) rotate(0deg)} 62%{transform:translateY(-10px) rotate(6deg)} 68%{transform:translateY(6px) rotate(-8deg)} 74%{transform:translateY(-9px) rotate(6deg)} 80%{transform:translateY(6px) rotate(-8deg)} 88%,100%{transform:translateY(0px) rotate(0deg)}}
@@ -1231,8 +1593,12 @@ window.BingoApp = window.BingoApp || {};
       .c66-click{animation:c66-click 2.6s ease-out both}
       @keyframes c66-cursor{0%{transform:scale(1)} 14%{transform:scale(0.82) translate(2px,2px)} 20%{transform:scale(1)} 27%{transform:scale(0.82) translate(2px,2px)} 35%{transform:scale(1)} 68%{transform:scale(0.82) translate(2px,2px)} 74%{transform:scale(1)} 80%{transform:scale(0.82) translate(2px,2px)} 88%,100%{transform:scale(1)}}
       .c66-cursor{animation:c66-cursor 2.6s ease-out forwards}
-    `, '', `
-    <rect x="-420" y="236" width="1800" height="84" fill="#080808" stroke="#FFFFFF" stroke-width="5"/>
+    `,
+    halftonePattern('c66-ht', { spacing: 11, r: 3.0, fill: '#080808', opacity: 0.22, angle: 24 }),
+    `<polygon points="-420,0 180,0 100,236 -420,236" fill="url(#c66-ht)"/>
+    <polygon points="780,0 1380,0 1380,236 860,236" fill="url(#c66-ht)"/>` +
+    sunburstRays({ cx: 324, cy: 114, count: 16, r: 840, color: '#FFFFFF', opacity: 0.2, cls: 'c66-sun', style: 'transform-box:view-box;transform-origin:324px 114px' }) +
+    `<rect x="-420" y="236" width="1800" height="84" fill="#080808" stroke="#FFFFFF" stroke-width="5"/>
     <path d="M470,198 Q488,226 502,224" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
     <path d="M470,198 Q488,226 502,224" fill="none" stroke="#080808" stroke-width="4" stroke-linecap="round"/>
     <rect x="310" y="202" width="28" height="32" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
@@ -1263,7 +1629,7 @@ window.BingoApp = window.BingoApp || {};
       <path d="M554,108 C554,66 608,44 662,56 C714,68 746,112 746,162 C746,184 756,200 772,208 L802,196 L798,216 L816,222 L792,232 L760,228 C734,218 714,194 708,164 C702,134 676,114 644,116 C618,118 600,134 574,132 C558,130 554,120 554,108 Z" fill="#FFFFFF" stroke="#080808" stroke-width="6" stroke-linejoin="round"/>
       <path d="M622,55 C626,80 622,102 612,118 M658,58 C666,84 662,104 650,118 M694,72 C704,96 700,116 686,128 M724,98 C734,122 728,142 712,150 M740,134 C746,154 736,174 716,178" fill="none" stroke="#FFD200" stroke-width="6" stroke-linecap="round"/>
       <path d="M622,55 C626,80 622,102 612,118 M658,58 C666,84 662,104 650,118 M694,72 C704,96 700,116 686,128 M724,98 C734,122 728,142 712,150 M740,134 C746,154 736,174 716,178" fill="none" stroke="#080808" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="586" cy="84" r="10" fill="#080808"/><circle cx="583" cy="81" r="3.5" fill="#FFFFFF"/>
+      ` + pieEye({ cx: 586, cy: 84, r: 9.5, dir: 'left' }) + `
       <path d="M612,130 L602,156 L610,168 M632,126 L622,156 L630,168" fill="none" stroke="#080808" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M592,130 L560,174 L518,204 L506,200 L516,214 L530,208 L524,202" class="c66-claw" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:592px 130px"/>
       <path d="M592,130 L560,174 L518,204 L506,200 L516,214 L530,208 L524,202" class="c66-claw" fill="none" stroke="#080808" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:592px 130px"/>
@@ -1291,6 +1657,7 @@ window.BingoApp = window.BingoApp || {};
       <path d="M258,158 C264,130 256,108 272,104 C288,100 296,126 300,148 L368,148 C394,148 416,150 422,162 C426,170 416,176 400,176 C414,178 416,188 402,190 C410,194 406,202 388,202 L278,202 C264,202 258,186 258,158 Z" fill="#FFFFFF" stroke="#080808" stroke-width="5.5" stroke-linejoin="round"/>
       <path d="M268,194 L394,194 C402,194 406,198 388,202 L278,202 C270,202 266,198 268,194 Z" fill="url(#c67-ht)"/>
       <path d="M294,162 Q324,174 352,162 M376,176 L402,176 M374,190 L402,190" fill="none" stroke="#080808" stroke-width="4" stroke-linecap="round"/>
+      <path d="M244,164 L252,164 M244,180 L252,180 M244,196 L252,196" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
     </g>
     <g class="c67-hand-r" style="transform-box:view-box;transform-origin:660px 168px">
       <path d="M830,156 L714,156 L714,204 L830,204 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"/>
@@ -1299,8 +1666,10 @@ window.BingoApp = window.BingoApp || {};
       <path d="M702,158 C696,130 704,108 688,104 C672,100 664,126 660,148 L592,148 C566,148 544,150 538,162 C534,170 544,176 560,176 C546,178 544,188 558,190 C550,194 554,202 572,202 L682,202 C696,202 702,186 702,158 Z" fill="#FFFFFF" stroke="#080808" stroke-width="5.5" stroke-linejoin="round"/>
       <path d="M692,194 L566,194 C558,194 554,198 572,202 L682,202 C690,202 694,198 692,194 Z" fill="url(#c67-ht)"/>
       <path d="M666,162 Q636,174 608,162 M584,176 L558,176 M586,190 L558,190" fill="none" stroke="#080808" stroke-width="4" stroke-linecap="round"/>
-    </g>
-    <path d="M332,74 Q346,52 360,74 M600,228 Q614,250 628,228" class="c67-arc" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" style="transform-box:view-box;transform-origin:480px 150px"/>`
+      <path d="M708,164 L716,164 M708,180 L716,180 M708,196 L716,196" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
+    </g>` +
+    atomicStar({ cx: 486, cy: 56, r: 16, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 2.8 }) +
+    `<path d="M332,74 Q346,52 360,74 M600,228 Q614,250 628,228" class="c67-arc" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" style="transform-box:view-box;transform-origin:480px 150px"/>`
     ),
 
     69: buildSvg(`
@@ -1371,7 +1740,8 @@ window.BingoApp = window.BingoApp || {};
       <path d="M780,128 L780,90 L802,82 L802,102" fill="none" stroke="#080808" stroke-width="6" stroke-linejoin="round"/>
       <circle cx="816" cy="196" r="11" fill="#FFFFFF" stroke="#080808" stroke-width="3.5"/>
       <path d="M824,196 L824,158 L846,150 L846,170" fill="none" stroke="#080808" stroke-width="6" stroke-linejoin="round"/>` +
-      sparkle4({ cx: 742, cy: 84, r: 14, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 2.5 }) +
+      vintageNote({ x: 716, y: 84, scale: 0.9 }) +
+      atomicStar({ cx: 742, cy: 204, r: 16, fill: '#FFFFFF', stroke: '#080808', strokeWidth: 2.5 }) +
     `</g>
     <g class="c76-tilt" style="transform-box:view-box;transform-origin:400px 150px">
       <path d="M312,126 L552,126 A18,18 0 0 1 552,162 L312,162" class="c76-slide" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
@@ -1384,7 +1754,7 @@ window.BingoApp = window.BingoApp || {};
     ),
 
     77: buildSvg(`
-      @keyframes c77-walk{0%{transform:translate(-200px,0px) scale(1.14)} 12%{transform:translate(-148px,-16px) scale(1.14)} 24%{transform:translate(-96px,0px) scale(1.14)} 36%{transform:translate(-44px,-16px) scale(1.14)} 48%{transform:translate(8px,0px) scale(1.14)} 60%{transform:translate(60px,-16px) scale(1.14)} 72%{transform:translate(112px,0px) scale(1.14)} 84%{transform:translate(164px,-16px) scale(1.14)} 100%{transform:translate(216px,0px) scale(1.14)}}
+      @keyframes c77-walk{0%{transform:translate(-200px,0px)} 12%{transform:translate(-148px,-14px)} 24%{transform:translate(-96px,0px)} 36%{transform:translate(-44px,-14px)} 48%{transform:translate(8px,0px)} 60%{transform:translate(60px,-14px)} 72%{transform:translate(112px,0px)} 84%{transform:translate(164px,-14px)} 100%{transform:translate(216px,0px)}}
       .c77-walk{animation:c77-walk 2.6s ease-in-out 1 forwards}
       @keyframes c77-crutch-a{0%{transform:rotate(-15deg)} 100%{transform:rotate(17deg)}}
       .c77-crutch-a{animation:c77-crutch-a 0.32s ease-in-out infinite alternate}
@@ -1418,13 +1788,17 @@ window.BingoApp = window.BingoApp || {};
       <path d="M454,88 C456,74 494,74 496,88 L502,158 L452,158 Z" fill="#080808" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
       <path d="M454,88 C456,74 494,74 496,88 L502,158 L452,158 Z" fill="#080808"/>
       <circle cx="478" cy="50" r="25" fill="#FFFFFF" stroke="#080808" stroke-width="6"/>
-      <path d="M453,46 C453,24 503,24 503,46 C490,34 466,34 453,46 Z" fill="#080808"/>
-      <circle cx="486" cy="49" r="3.5" fill="#080808"/>
-      <path d="M478,60 Q488,66 496,58" fill="none" stroke="#080808" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M451,45 C452,21 504,21 505,45 C492,35 464,35 451,45 Z" fill="#080808"/>
+      <path d="M498,42 L519,43" fill="none" stroke="#080808" stroke-width="5.5" stroke-linecap="round"/>
+      <ellipse cx="503" cy="54" rx="6" ry="4.5" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>` +
+      pieEye({ cx: 486, cy: 49, r: 4.5, dir: 'right' }) +
+      `<path d="M476,59 Q487,68 497,59 Z" fill="#080808"/>
+      <line x1="481" y1="60" x2="493" y2="60" stroke="#FFFFFF" stroke-width="2.5"/>
       <path d="M454,104 L468,242 M470,104 L468,242 M446,104 L478,104 M450,154 L470,154" class="c77-crutch-a" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:462px 104px"/>
       <path d="M454,104 L468,242 M470,104 L468,242 M446,104 L478,104 M450,154 L470,154" class="c77-crutch-a" fill="none" stroke="#080808" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="transform-box:view-box;transform-origin:462px 104px"/>
-      <path d="M446,102 L478,102" class="c77-crutch-a" fill="none" stroke="#FFD200" stroke-width="6" stroke-linecap="round" style="transform-box:view-box;transform-origin:462px 104px"/>
-    </g>`
+      <path d="M446,102 L478,102" class="c77-crutch-a" fill="none" stroke="#FFD200" stroke-width="6" stroke-linecap="round" style="transform-box:view-box;transform-origin:462px 104px"/>` +
+      dustPuff({ cx: 432, cy: 238, scale: 0.45 }) +
+    `</g>`
     ),
 
     83: buildSvg(`
